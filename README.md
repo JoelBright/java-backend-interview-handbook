@@ -25,6 +25,10 @@ Self-study material for senior Java developers, technical leads and architects. 
 - B06 · [Virtual threads and concurrency choices](chapters/B-jvm-concurrency/B06-virtual-threads-and-concurrency-choices.md)
 - B07 · [Performance investigation](chapters/B-jvm-concurrency/B07-performance-investigation.md)
 
+## Volume C — Coding interview patterns
+
+- C01 · [Complexity, arrays and hashing](chapters/C-coding-patterns/C01-complexity-arrays-and-hashing.md)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

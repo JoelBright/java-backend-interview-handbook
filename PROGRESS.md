@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**15 chapters generated · 0 read**
+**16 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C01 — Complexity, arrays and hashing**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C02 — Strings, pointers and windows**.
 
 ## Volume A — Core Java and language foundations
 
@@ -32,6 +32,20 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | B05 | [Executors and asynchronous programming](chapters/B-jvm-concurrency/B05-executors-and-asynchronous-programming.md) | Yes | No |
 | B06 | [Virtual threads and concurrency choices](chapters/B-jvm-concurrency/B06-virtual-threads-and-concurrency-choices.md) | Yes | No |
 | B07 | [Performance investigation](chapters/B-jvm-concurrency/B07-performance-investigation.md) | Yes | No |
+
+## Volume C — Coding interview patterns
+
+**1 of 7 chapters generated · 0 of 7 read**
+
+| ID | Chapter | Generated | Read |
+|---|---|---|---|
+| C01 | [Complexity, arrays and hashing](chapters/C-coding-patterns/C01-complexity-arrays-and-hashing.md) | Yes | No |
+| C02 | Strings, pointers and windows | No | No |
+| C03 | Linked lists, stacks and queues | No | No |
+| C04 | Sorting, search, heaps and intervals | No | No |
+| C05 | Trees, graphs and backtracking | No | No |
+| C06 | Dynamic programming and greedy | No | No |
+| C07 | Java Streams coding and SQL-style aggregation | No | No |
 
 `NEXT` generates one chapter in sequence. Only explicit reading confirmation changes the Read column.
 

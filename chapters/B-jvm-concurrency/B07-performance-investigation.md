@@ -746,6 +746,6 @@ The live monitor lab in §5.1 and the JMH benchmark in problem 3 have separate r
 
 [Previous · B06 — Virtual threads and concurrency choices](B06-virtual-threads-and-concurrency-choices.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**B07 completes generation of Volume B.** Next is **C01 — Complexity, arrays and hashing** (P0). Use `NEXT` to generate C01 or `READ AND NEXT` to confirm B07 as read and generate C01.
+**B07 completes generation of Volume B.** Next is [C01 — Complexity, arrays and hashing](../C-coding-patterns/C01-complexity-arrays-and-hashing.md) (P0).
 
 **Verification.** The four standalone programs compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror` and passed their checks. The disposable JVM lab used Thread.print, Thread.dump_to_file, GC.heap_info and JFR.check. The finished recording was inspected with jfr summary, print and view. JMH 1.37 ran both methods for all three inputs with two forks each. Heap capture commands are illustrative. The arrival model is a simulation. No production JVM or remote load target was used.
