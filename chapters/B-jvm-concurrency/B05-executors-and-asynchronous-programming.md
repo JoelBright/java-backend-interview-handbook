@@ -770,6 +770,6 @@ replica-B / all failed / timed out
 
 [Previous · B04 — Concurrent collections and synchronization](B04-concurrent-collections-and-synchronization.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**B05 generated.** Next is **B06 — Virtual threads and concurrency choices** (P0). Use `NEXT` to generate B06 or `READ AND NEXT` to confirm B05 as read and generate B06.
+**B05 generated.** Continue to [B06 — Virtual threads and concurrency choices](B06-virtual-threads-and-concurrency-choices.md) (P0). Reading progress is tracked independently.
 
 **Verification.** All five programs extracted from this chapter compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror`. Each produced the expected output in ten separate JVM runs. The tests exercise local task coordination, rejection, timeout, interruption and failure paths. They do not cover every schedule. No remote provider, database or production load benchmark was used.

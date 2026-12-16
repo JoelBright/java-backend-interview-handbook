@@ -22,6 +22,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 - B03 · [Java Memory Model and thread safety](chapters/B-jvm-concurrency/B03-java-memory-model-and-thread-safety.md)
 - B04 · [Concurrent collections and synchronization](chapters/B-jvm-concurrency/B04-concurrent-collections-and-synchronization.md)
 - B05 · [Executors and asynchronous programming](chapters/B-jvm-concurrency/B05-executors-and-asynchronous-programming.md)
+- B06 · [Virtual threads and concurrency choices](chapters/B-jvm-concurrency/B06-virtual-threads-and-concurrency-choices.md)
 
 ## Reading and running examples
 
