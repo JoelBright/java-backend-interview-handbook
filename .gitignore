@@ -1,0 +1,11 @@
+*.class
+target/
+out/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store

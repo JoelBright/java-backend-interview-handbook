@@ -1,0 +1,26 @@
+# Java backend interview handbook
+
+Self-study material for senior Java developers, technical leads and architects. Each chapter includes worked examples, interview answers, production scenarios and a quick revision sheet.
+
+**[Start with A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md)** · [Track reading progress](PROGRESS.md) · [Browse the full syllabus](Java_Spring_Boot_Microservices_Interview_Master_Plan.md)
+
+## Volume A — Core Java and language foundations
+
+- A01 · [Java execution and language fundamentals](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md)
+- A02 · [OOP and object contracts](chapters/A-core-java/A02-oop-and-object-contracts.md)
+- A03 · [Strings and exception handling](chapters/A-core-java/A03-strings-and-exception-handling.md)
+- A04 · [Generics and type system](chapters/A-core-java/A04-generics-and-type-system.md)
+- A05 · [Collections and internals](chapters/A-core-java/A05-collections-and-internals.md)
+- A06 · [Functional Java and Streams](chapters/A-core-java/A06-functional-java-and-streams.md)
+- A07 · [Java 8 to 25 evolution](chapters/A-core-java/A07-java-8-to-25-evolution.md)
+- A08 · [Reflection, annotations and I/O](chapters/A-core-java/A08-reflection-annotations-and-io.md)
+
+## Reading and running examples
+
+Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). A08 uses Java 25 throughout.
+
+Read the Markdown directly in the repository. To run a standalone example, copy its named Java block into a file with the same name in an empty directory and use the chapter's commands. Check `java -version` and `javac -version` before compiling. Illustrative fragments may require an enclosing class or other dependencies.
+
+## Maintaining the handbook
+
+Use [the reusable prompt](Java_Interview_Handbook_Reusable_Prompt.md) with the syllabus and [progress record](PROGRESS.md). Generating a chapter leaves its reading status unchanged. The [LTS update guide](LTS_UPDATES.md) explains how to preserve older examples when Java evolves.
