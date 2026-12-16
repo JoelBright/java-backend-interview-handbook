@@ -688,6 +688,6 @@ The harness deliberately spends quadratic time per target on tiny arrays. Its ex
 
 [Previous · B07 — Performance investigation](../B-jvm-concurrency/B07-performance-investigation.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**C01 generated.** Next is **C02 — Strings, pointers and windows** (P0). Use `NEXT` to generate C02 or `READ AND NEXT` to confirm C01 as read and generate C02.
+**C01 generated.** Next is [C02 — Strings, pointers and windows](C02-strings-pointers-and-windows.md) (P0).
 
 **Verification.** All seven listings compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror` without preview features. The example checks and bounded differential tests passed. Complexity estimates are analytical. No production benchmark was run.

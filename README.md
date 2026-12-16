@@ -28,6 +28,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 ## Volume C — Coding interview patterns
 
 - C01 · [Complexity, arrays and hashing](chapters/C-coding-patterns/C01-complexity-arrays-and-hashing.md)
+- C02 · [Strings, pointers and windows](chapters/C-coding-patterns/C02-strings-pointers-and-windows.md)
 
 ## Reading and running examples
 
