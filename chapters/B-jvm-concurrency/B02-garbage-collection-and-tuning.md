@@ -645,6 +645,6 @@ The two G1 runs allocated the same payload volume. The larger retention window k
 
 [Previous · B01 — JVM architecture and memory](B01-jvm-architecture-and-memory.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**B02 generated.** Next is **B03 — Java Memory Model and thread safety** (P0). Use `NEXT` to generate B03 or `READ AND NEXT` to confirm B02 as read and generate B03.
+**B02 generated.** Continue to [B03 — Java Memory Model and thread safety](B03-java-memory-model-and-thread-safety.md) (P0). Reading progress is tracked independently.
 
 **Verification.** All five programs extracted from the chapter compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror` and passed their checks. The allocation replay ran under G1 with both retention windows, Parallel GC and ZGC. PauseSummary counts matched a separate count of completed top-level pause lines in all three supported logs. No production benchmark or forced out-of-memory test was performed.
