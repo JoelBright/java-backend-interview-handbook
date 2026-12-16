@@ -738,6 +738,6 @@ cycle detected, both locks released
 
 [Previous · B02 — Garbage collection and tuning](B02-garbage-collection-and-tuning.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**B03 generated.** Next is **B04 — Concurrent collections and synchronization** (P0). Use `NEXT` to generate B04 or `READ AND NEXT` to confirm B03 as read and generate B04.
+**B03 generated.** Continue to [B04 — Concurrent collections and synchronization](B04-concurrent-collections-and-synchronization.md) (P0). Reading progress is tracked independently.
 
 **Verification.** All five standalone programs extracted from the chapter compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror`. Each ran ten times in separate JVMs and produced the expected output. DeadlockLab checked worker termination and lock release on every run. These checks exercise the stated scenarios. They do not exhaust possible schedules or replace the happens-before arguments. No production service or distributed store was used.
