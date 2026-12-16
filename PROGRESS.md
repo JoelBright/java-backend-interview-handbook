@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**14 chapters generated · 0 read**
+**15 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **B07 — Performance investigation**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C01 — Complexity, arrays and hashing**.
 
 ## Volume A — Core Java and language foundations
 
@@ -21,7 +21,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume B — JVM, concurrency and performance
 
-**6 of 7 chapters generated · 0 of 7 read**
+**7 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|:---:|:---:|
@@ -31,7 +31,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | B04 | [Concurrent collections and synchronization](chapters/B-jvm-concurrency/B04-concurrent-collections-and-synchronization.md) | Yes | No |
 | B05 | [Executors and asynchronous programming](chapters/B-jvm-concurrency/B05-executors-and-asynchronous-programming.md) | Yes | No |
 | B06 | [Virtual threads and concurrency choices](chapters/B-jvm-concurrency/B06-virtual-threads-and-concurrency-choices.md) | Yes | No |
-| B07 | Performance investigation | No | No |
+| B07 | [Performance investigation](chapters/B-jvm-concurrency/B07-performance-investigation.md) | Yes | No |
 
 `NEXT` generates one chapter in sequence. Only explicit reading confirmation changes the Read column.
 

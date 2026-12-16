@@ -758,7 +758,7 @@ The Java 21 comparison requires recompiling MonitorProbe with `--release 21` as 
 
 [Previous · B05 — Executors and asynchronous programming](B05-executors-and-asynchronous-programming.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**B06 generated.** Next is **B07 — Performance investigation** (P1). Use `NEXT` to generate B07 or `READ AND NEXT` to confirm B06 as read and generate B07.
+**B06 generated.** Continue to [B07 — Performance investigation](B07-performance-investigation.md) (P1). Reading progress is tracked independently.
 
 **Verification.** All five permanent examples extracted from the chapter compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror`. StructuredQuote compiled separately with Java 25 preview enabled. All six produced the expected output in ten separate Java 25 runs each. The preview failure path checked both sibling interruption and cleanup.
 
