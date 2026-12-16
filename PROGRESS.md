@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**9 chapters generated · 0 read**
+**10 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **B02 — Garbage collection and tuning**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **B03 — Java Memory Model and thread safety**.
 
 ## Volume A — Core Java and language foundations
 
@@ -21,12 +21,12 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume B — JVM, concurrency and performance
 
-**1 of 7 chapters generated · 0 of 7 read**
+**2 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|:---:|:---:|
 | B01 | [JVM architecture and memory](chapters/B-jvm-concurrency/B01-jvm-architecture-and-memory.md) | Yes | No |
-| B02 | Garbage collection and tuning | No | No |
+| B02 | [Garbage collection and tuning](chapters/B-jvm-concurrency/B02-garbage-collection-and-tuning.md) | Yes | No |
 | B03 | Java Memory Model and thread safety | No | No |
 | B04 | Concurrent collections and synchronization | No | No |
 | B05 | Executors and asynchronous programming | No | No |

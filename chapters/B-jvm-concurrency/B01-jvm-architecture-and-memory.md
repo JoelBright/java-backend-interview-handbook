@@ -655,6 +655,6 @@ retained payload=4
 
 [Previous · A08 — Reflection, annotations and I/O](../A-core-java/A08-reflection-annotations-and-io.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**B01 generated.** Next is **B02 — Garbage collection and tuning** (P0). Use `NEXT` to generate B02 or `READ AND NEXT` to confirm B01 as read and generate B02.
+**B01 generated.** Continue to [B02 — Garbage collection and tuning](B02-garbage-collection-and-tuning.md) (P0). Reading progress is tracked independently.
 
 **Verification.** All five programs extracted from this chapter compiled on Temurin 25.0.5.1+2 with `--release 25 -Xlint:all -Werror` and passed their checks. Bytecode inspection confirmed the LIVE reads and class initializer. All six diagnostic commands ran against a temporary HotSpot process with NMT enabled outside the restricted sandbox. Memory counters are environment-specific. No production workload, forced out-of-memory event or JIT performance benchmark was used.

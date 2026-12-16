@@ -18,6 +18,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 ## Volume B — JVM, concurrency and performance
 
 - B01 · [JVM architecture and memory](chapters/B-jvm-concurrency/B01-jvm-architecture-and-memory.md)
+- B02 · [Garbage collection and tuning](chapters/B-jvm-concurrency/B02-garbage-collection-and-tuning.md)
 
 ## Reading and running examples
 
