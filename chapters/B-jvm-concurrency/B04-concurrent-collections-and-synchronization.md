@@ -732,6 +732,6 @@ sum=5050 failure propagated
 
 [Previous · B03 — Java Memory Model and thread safety](B03-java-memory-model-and-thread-safety.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**B04 generated.** Next is **B05 — Executors and asynchronous programming** (P0). Use `NEXT` to generate B05 or `READ AND NEXT` to confirm B04 as read and generate B05.
+**B04 generated.** Continue to [B05 — Executors and asynchronous programming](B05-executors-and-asynchronous-programming.md) (P0). Reading progress is tracked independently.
 
 **Verification.** All five standalone programs extracted from this file compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror`. Each produced the expected output in ten separate JVM runs. These checks cover the illustrated success and failure paths, not every possible schedule. The provider and inventory examples are local simulations. No external service or throughput benchmark was used.

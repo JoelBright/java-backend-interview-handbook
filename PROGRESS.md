@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**12 chapters generated · 0 read**
+**13 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **B05 — Executors and asynchronous programming**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **B06 — Virtual threads and concurrency choices**.
 
 ## Volume A — Core Java and language foundations
 
@@ -21,7 +21,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume B — JVM, concurrency and performance
 
-**4 of 7 chapters generated · 0 of 7 read**
+**5 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|:---:|:---:|
@@ -29,7 +29,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | B02 | [Garbage collection and tuning](chapters/B-jvm-concurrency/B02-garbage-collection-and-tuning.md) | Yes | No |
 | B03 | [Java Memory Model and thread safety](chapters/B-jvm-concurrency/B03-java-memory-model-and-thread-safety.md) | Yes | No |
 | B04 | [Concurrent collections and synchronization](chapters/B-jvm-concurrency/B04-concurrent-collections-and-synchronization.md) | Yes | No |
-| B05 | Executors and asynchronous programming | No | No |
+| B05 | [Executors and asynchronous programming](chapters/B-jvm-concurrency/B05-executors-and-asynchronous-programming.md) | Yes | No |
 | B06 | Virtual threads and concurrency choices | No | No |
 | B07 | Performance investigation | No | No |
 
