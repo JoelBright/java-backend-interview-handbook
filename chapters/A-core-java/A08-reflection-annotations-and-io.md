@@ -622,6 +622,6 @@ cents=1075
 
 [Previous · A07 — Java 8 to 25 evolution](A07-java-8-to-25-evolution.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**A08 completes generation of Volume A.** Reading progress is independent. The next recommended chapter is **B01 — JVM architecture and memory** (P0). Use `NEXT` to generate B01 or `READ AND NEXT` to confirm A08 as read and generate B01.
+**A08 completes generation of Volume A.** Continue to [B01 — JVM architecture and memory](../B-jvm-concurrency/B01-jvm-architecture-and-memory.md) (P0). Reading progress is tracked independently.
 
 **Verification.** The five standalone programs extracted from this file compiled with Temurin 25.0.5.1+2 using `--release 25 -Xlint:all -Werror` and produced the output shown. The module descriptor and annotation processor command are illustrative. No external payment service, framework integration or performance benchmark was run.

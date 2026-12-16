@@ -15,9 +15,13 @@ Self-study material for senior Java developers, technical leads and architects. 
 - A07 · [Java 8 to 25 evolution](chapters/A-core-java/A07-java-8-to-25-evolution.md)
 - A08 · [Reflection, annotations and I/O](chapters/A-core-java/A08-reflection-annotations-and-io.md)
 
+## Volume B — JVM, concurrency and performance
+
+- B01 · [JVM architecture and memory](chapters/B-jvm-concurrency/B01-jvm-architecture-and-memory.md)
+
 ## Reading and running examples
 
-Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). A08 uses Java 25 throughout.
+Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.
 
 Read the Markdown directly in the repository. To run a standalone example, copy its named Java block into a file with the same name in an empty directory and use the chapter's commands. Check `java -version` and `javac -version` before compiling. Illustrative fragments may require an enclosing class or other dependencies.
 
