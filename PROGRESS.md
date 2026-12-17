@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**50 of 68 chapters generated · 50 validated · 18 remaining · 0 read**
+**51 of 68 chapters generated · 51 validated · 17 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G08 — Reliable message processing**. Last completed is [G07](chapters/G-microservices/G07-event-driven-architecture-and-kafka.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G09 — Distributed security**. Last completed is [G08](chapters/G-microservices/G08-reliable-message-processing.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**G07 · COMPLETED AND VALIDATED** · Java 25 Maven clean verify passed the disposable Kafka test for partition order, independent groups, commits and uncommitted replay. [Verification](chapters/G-microservices/G07-event-driven-architecture-and-kafka.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G08 — Reliable message processing**. Continue from the first incomplete row under the active Goal.
+**G08 · COMPLETED AND VALIDATED** · Java 25 Maven clean verify passed Kafka transaction abort, offset recovery and committed-visibility integration test. [Verification](chapters/G-microservices/G08-reliable-message-processing.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G09 — Distributed security**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -107,7 +107,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume G — Microservices and distributed systems
 
-**7 of 13 chapters generated · 0 of 13 read**
+**8 of 13 chapters generated · 0 of 13 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -118,7 +118,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | G05 | [Distributed data and consistency](chapters/G-microservices/G05-distributed-data-and-consistency.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G06 | [Distributed transactions and Sagas](chapters/G-microservices/G06-distributed-transactions-and-sagas.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G07 | [Event-driven architecture and Kafka](chapters/G-microservices/G07-event-driven-architecture-and-kafka.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| G08 | Reliable message processing | P0 | No | No | NOT STARTED |
+| G08 | [Reliable message processing](chapters/G-microservices/G08-reliable-message-processing.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G09 | Distributed security | P0 | No | No | NOT STARTED |
 | G10 | Observability and incident response | P0 | No | No | NOT STARTED |
 | G11 | Microservice testing and evolution | P1 | No | No | NOT STARTED |

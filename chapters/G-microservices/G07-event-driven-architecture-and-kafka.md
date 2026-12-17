@@ -380,6 +380,6 @@ class OrderLogTest {
 
 [Previous · G06 — Distributed transactions and Sagas](G06-distributed-transactions-and-sagas.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G07 generated.** Next is **G08 — Reliable message processing** (P0). Manual continuation uses `NEXT`.
+**G07 generated.** Next is [G08 — Reliable message processing](G08-reliable-message-processing.md) (P0).
 
 **Verification.** Maven 3.9.9 clean verify on Temurin Java 25.0.5.1 passed the single multi-stage integration test with zero failures, errors or skips. Kafka client 3.9.2 and Testcontainers 1.21.4 used a disposable cp-kafka:7.6.1 broker. Transient coordinator discovery recovered during startup. The test covered keyed partition ordering, a second partition, offset commit and restart, uncommitted replay and an independent group. Multi-broker failover, schema registry and concurrent group reassignment are design discussions.
