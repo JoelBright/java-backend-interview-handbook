@@ -355,6 +355,6 @@ class BookingTest {
 
 [Previous · I04 — E-commerce order and inventory system](I04-e-commerce-order-and-inventory-system.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**I05 generated.** Next is **I06 — Modernization and technical leadership** (P1). Manual continuation uses `NEXT`.
+**I05 generated.** Next is [I06 — Modernization and technical leadership](I06-modernization-and-technical-leadership.md) (P1).
 
 **Verification.** Java 25 Maven clean verify passed two disposable PostgreSQL 17 tests with zero failures, errors or skips. The suite exercised overlapping concurrent inserts, adjacency, empty range, exact expiry, reclaim and confirmed-state protection. Cache, payment and database-clock contention policy are design material.
