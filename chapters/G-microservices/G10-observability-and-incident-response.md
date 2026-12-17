@@ -358,6 +358,6 @@ class OrderTelemetryTest {
 
 [Previous · G09 — Distributed security](G09-distributed-security.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G10 generated.** Next is **G11 — Microservice testing and evolution** (P1). Manual continuation uses `NEXT`.
+**G10 generated.** Next is [G11 — Microservice testing and evolution](G11-microservice-testing-and-evolution.md) (P1).
 
 **Verification.** Java 25 Maven clean verify passed one OpenTelemetry SDK test with zero failures, errors or skips. The lab asserted ancestry, eight completed spans, failure statuses and exact good/bad counts. The clock and inventory behavior are controlled. Collector delivery, real HTTP propagation and incident scenarios remain illustrative.

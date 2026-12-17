@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**53 of 68 chapters generated · 53 validated · 15 remaining · 0 read**
+**54 of 68 chapters generated · 54 validated · 14 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G11 — Microservice testing and evolution**. Last completed is [G10](chapters/G-microservices/G10-observability-and-incident-response.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G12 — Scaling and reliability engineering**. Last completed is [G11](chapters/G-microservices/G11-microservice-testing-and-evolution.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**G10 · COMPLETED AND VALIDATED** · Java 25 Maven clean verify passed the OpenTelemetry in-memory trace and SLO boundary test. [Verification](chapters/G-microservices/G10-observability-and-incident-response.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G11 — Microservice testing and evolution**. Continue from the first incomplete row under the active Goal.
+**G11 · COMPLETED AND VALIDATED** · Java 25 Maven clean verify passed three tests covering live loopback PostgreSQL-backed provider and virtual consumer compatibility. [Verification](chapters/G-microservices/G11-microservice-testing-and-evolution.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G12 — Scaling and reliability engineering**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -107,7 +107,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume G — Microservices and distributed systems
 
-**10 of 13 chapters generated · 0 of 13 read**
+**11 of 13 chapters generated · 0 of 13 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -121,7 +121,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | G08 | [Reliable message processing](chapters/G-microservices/G08-reliable-message-processing.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G09 | [Distributed security](chapters/G-microservices/G09-distributed-security.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G10 | [Observability and incident response](chapters/G-microservices/G10-observability-and-incident-response.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| G11 | Microservice testing and evolution | P1 | No | No | NOT STARTED |
+| G11 | [Microservice testing and evolution](chapters/G-microservices/G11-microservice-testing-and-evolution.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
 | G12 | Scaling and reliability engineering | P1 | No | No | NOT STARTED |
 | G13 | Advanced distributed architecture patterns | P2 | No | No | NOT STARTED |
 

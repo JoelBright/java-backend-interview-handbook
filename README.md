@@ -98,6 +98,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - G10 · [Observability and incident response](chapters/G-microservices/G10-observability-and-incident-response.md) · [Runnable lab](examples/G10-observability-and-incident-response/)
 
+- G11 · [Microservice testing and evolution](chapters/G-microservices/G11-microservice-testing-and-evolution.md) · [Runnable lab](examples/G11-microservice-testing-and-evolution/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.
