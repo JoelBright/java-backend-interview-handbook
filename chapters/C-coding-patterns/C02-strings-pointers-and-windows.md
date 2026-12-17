@@ -627,6 +627,6 @@ The bounded enumeration tests every combination within its alphabet and lengths.
 
 [Previous · C01 — Complexity, arrays and hashing](C01-complexity-arrays-and-hashing.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**C02 generated.** Next is **C03 — Linked lists, stacks and queues** (P0). Use `NEXT` to generate C03 or `READ AND NEXT` to confirm C02 as read and generate C03.
+**C02 generated.** Next is [C03 — Linked lists, stacks and queues](C03-linked-lists-stacks-and-queues.md) (P0).
 
 **Verification.** The six listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features. All six ran successfully, including the bounded differential checks. Time and space bounds are analytical. No production load test was run.

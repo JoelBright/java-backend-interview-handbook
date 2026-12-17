@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**17 chapters generated · 0 read**
+**18 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C03 — Linked lists, stacks and queues**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C04 — Sorting, search, heaps and intervals**.
 
 ## Volume A — Core Java and language foundations
 
@@ -35,13 +35,13 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume C — Coding interview patterns
 
-**2 of 7 chapters generated · 0 of 7 read**
+**3 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|---|---|
 | C01 | [Complexity, arrays and hashing](chapters/C-coding-patterns/C01-complexity-arrays-and-hashing.md) | Yes | No |
 | C02 | [Strings, pointers and windows](chapters/C-coding-patterns/C02-strings-pointers-and-windows.md) | Yes | No |
-| C03 | Linked lists, stacks and queues | No | No |
+| C03 | [Linked lists, stacks and queues](chapters/C-coding-patterns/C03-linked-lists-stacks-and-queues.md) | Yes | No |
 | C04 | Sorting, search, heaps and intervals | No | No |
 | C05 | Trees, graphs and backtracking | No | No |
 | C06 | Dynamic programming and greedy | No | No |
