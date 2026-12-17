@@ -244,6 +244,6 @@ Test the abort playbook on an isolated deployment with synthetic records, includ
 
 [Previous · H03 — AWS microservice architecture](H03-aws-microservice-architecture.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**H04 generated.** Next is **H05 — Production troubleshooting playbook** (P1). Manual continuation uses `NEXT`.
+**H04 generated.** Next is [H05 — Production troubleshooting playbook](H05-production-troubleshooting-playbook.md) (P1).
 
 **Verification.** Strict Java 25 compilation and assertion checks passed for absolute and comparative release thresholds, stale evidence, minimum sample, rollback compatibility and invariant breach. Workflow fragments and deployment actions are illustrative. No hosted CI run or production release was started.
