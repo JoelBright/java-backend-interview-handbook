@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**47 of 68 chapters generated · 47 validated · 21 remaining · 0 read**
+**48 of 68 chapters generated · 48 validated · 20 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G05 — Distributed data and consistency**. Last completed is [G04](chapters/G-microservices/G04-resilience-and-failure-handling.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G06 — Distributed transactions and Sagas**. Last completed is [G05](chapters/G-microservices/G05-distributed-data-and-consistency.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**G04 · COMPLETED AND VALIDATED** · Java 25 Maven clean verify passed all seven Resilience4j tests. Transport and elapsed time simulated. [Verification](chapters/G-microservices/G04-resilience-and-failure-handling.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G05 — Distributed data and consistency**. Continue from the first incomplete row under the active Goal.
+**G05 · COMPLETED AND VALIDATED** · Strict Java 25 build and assertion checks passed for replica session floors and resource fencing. Failure schedules simulated. [Verification](chapters/G-microservices/G05-distributed-data-and-consistency.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G06 — Distributed transactions and Sagas**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -107,7 +107,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume G — Microservices and distributed systems
 
-**4 of 13 chapters generated · 0 of 13 read**
+**5 of 13 chapters generated · 0 of 13 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -115,7 +115,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | G02 | [Service communication and API design](chapters/G-microservices/G02-service-communication-and-api-design.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G03 | [Discovery, gateways and configuration](chapters/G-microservices/G03-discovery-gateways-and-configuration.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G04 | [Resilience and failure handling](chapters/G-microservices/G04-resilience-and-failure-handling.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| G05 | Distributed data and consistency | P0 | No | No | NOT STARTED |
+| G05 | [Distributed data and consistency](chapters/G-microservices/G05-distributed-data-and-consistency.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G06 | Distributed transactions and Sagas | P0 | No | No | NOT STARTED |
 | G07 | Event-driven architecture and Kafka | P0 | No | No | NOT STARTED |
 | G08 | Reliable message processing | P0 | No | No | NOT STARTED |

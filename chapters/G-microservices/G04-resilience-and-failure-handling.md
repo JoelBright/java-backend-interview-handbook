@@ -441,6 +441,6 @@ class QuotesTest {
 
 [Previous · G03 — Discovery, gateways and configuration](G03-discovery-gateways-and-configuration.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G04 generated.** Next is **G05 — Distributed data and consistency** (P0). Manual continuation uses `NEXT`.
+**G04 generated.** Next is [G05 — Distributed data and consistency](G05-distributed-data-and-consistency.md) (P0).
 
 **Verification.** Maven 3.9.9 on Temurin 25.0.5.1 ran clean verify with Resilience4j 2.3.0. Six initial tests passed. After adding a configurable refresh period and the rate-exhaustion case, seven passed with zero failures, errors or skips. Time and transport are controlled locally. Breaker timing, real network cancellation, fleet quotas and load behavior remain outside these tests.
