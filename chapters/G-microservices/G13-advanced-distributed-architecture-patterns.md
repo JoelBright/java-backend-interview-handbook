@@ -286,6 +286,6 @@ Assess acceptable lag with synthetic changes and intended peak demand. Test dele
 
 [Previous · G12 — Scaling and reliability engineering](G12-scaling-and-reliability-engineering.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G13 generated.** Next is **H01 — Docker for Java services** (P0). Manual continuation uses `NEXT`.
+**G13 generated.** Next is [H01 — Docker for Java services](../H-cloud-operations/H01-docker-for-java-services.md) (P0).
 
 **Verification.** Strict Java 25 build and assertion-enabled execution passed conditional append, invalid transitions, live ordering, duplicate and conflicting delivery, revision gap and fresh rebuild checks. The model stores no external data. CDC, service mesh and failover are designs reviewed against the cited documentation.

@@ -1,0 +1,11 @@
+# Independent technical audit backlog
+
+These entries record non-blocking follow-up work for the independent audit after generation. Current validation evidence remains in each chapter and in [Progress](PROGRESS.md).
+
+| Chapter | Follow-up | Suggested evidence |
+|---|---|---|
+| [G07](chapters/G-microservices/G07-event-driven-architecture-and-kafka.md) | Add a multi-broker replication and concurrent group reassignment lab | Show ISR changes, acknowledged produce behavior and partition ownership during a bounded failure |
+| [G08](chapters/G-microservices/G08-reliable-message-processing.md) | Exercise recovery after an uncertain producer transaction result | Verify committed visibility and input progress after reconnecting under the same logical producer identity |
+| [G09](chapters/G-microservices/G09-distributed-security.md) | Verify key overlap and sender constraints over real loopback TLS | Reject tokens with invalid certificate binding and test old/new verification during rotation |
+| [G10](chapters/G-microservices/G10-observability-and-incident-response.md) | Add two-service HTTP propagation and exporter interruption | Compare trace ancestry across the wire and show what telemetry loss does to diagnostic coverage |
+| [H01](chapters/H-cloud-operations/H01-docker-for-java-services.md) | Extend the idle stop smoke test to include in-flight requests and a peer service | Observe a bounded drain under concurrent traffic and check Compose service-name resolution |

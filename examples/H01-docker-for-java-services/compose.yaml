@@ -1,0 +1,20 @@
+services:
+  stock:
+    build: .
+    read_only: true
+    mem_limit: 256m
+    cpus: 1.0
+    stop_grace_period: 8s
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "java", "-Xmx32m", "-cp", "/app", "StockServer", "probe"]
+      interval: 12s
+      timeout: 4s
+      retries: 3
+      start_period: 5s
+    networks:
+      - lab
+networks:
+  lab:
+    internal: true

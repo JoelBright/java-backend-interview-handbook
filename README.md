@@ -104,6 +104,10 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - G13 · [Advanced distributed architecture patterns](chapters/G-microservices/G13-advanced-distributed-architecture-patterns.md) · [Runnable lab](examples/G13-advanced-distributed-architecture-patterns/)
 
+## Volume H — Cloud, deployment and operations
+
+- H01 · [Docker for Java services](chapters/H-cloud-operations/H01-docker-for-java-services.md) · [Runnable lab](examples/H01-docker-for-java-services/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.
