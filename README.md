@@ -33,6 +33,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 - C04 · [Sorting, search, heaps and intervals](chapters/C-coding-patterns/C04-sorting-search-heaps-and-intervals.md)
 - C05 · [Trees, graphs and backtracking](chapters/C-coding-patterns/C05-trees-graphs-and-backtracking.md)
 - C06 · [Dynamic programming and greedy](chapters/C-coding-patterns/C06-dynamic-programming-and-greedy.md)
+- C07 · [Java Streams coding and SQL-style aggregation](chapters/C-coding-patterns/C07-java-streams-coding-and-sql-style-aggregation.md)
 
 ## Reading and running examples
 

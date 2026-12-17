@@ -894,6 +894,6 @@ The harness uses small bounds so bit masks and reference counts fit primitive ty
 
 [Previous · C05 — Trees, graphs and backtracking](C05-trees-graphs-and-backtracking.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**C06 generated.** Next is **C07 — Java Streams coding and SQL-style aggregation** (P0). Use `NEXT` to generate C07 or `READ AND NEXT` to confirm C06 as read and generate C07.
+**C06 generated.** Next is [C07 — Java Streams coding and SQL-style aggregation](C07-java-streams-coding-and-sql-style-aggregation.md) (P0).
 
 **Verification.** The seven listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features. All seven ran successfully, including the bounded reference checks. The complexity estimates are analytical. No production workload or concurrent scheduler was tested.

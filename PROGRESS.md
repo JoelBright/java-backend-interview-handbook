@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**21 chapters generated · 0 read**
+**22 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C07 — Java Streams coding and SQL-style aggregation**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **D01 — SOLID and design principles**.
 
 ## Volume A — Core Java and language foundations
 
@@ -35,7 +35,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume C — Coding interview patterns
 
-**6 of 7 chapters generated · 0 of 7 read**
+**7 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | C04 | [Sorting, search, heaps and intervals](chapters/C-coding-patterns/C04-sorting-search-heaps-and-intervals.md) | Yes | No |
 | C05 | [Trees, graphs and backtracking](chapters/C-coding-patterns/C05-trees-graphs-and-backtracking.md) | Yes | No |
 | C06 | [Dynamic programming and greedy](chapters/C-coding-patterns/C06-dynamic-programming-and-greedy.md) | Yes | No |
-| C07 | Java Streams coding and SQL-style aggregation | No | No |
+| C07 | [Java Streams coding and SQL-style aggregation](chapters/C-coding-patterns/C07-java-streams-coding-and-sql-style-aggregation.md) | Yes | No |
 
 `NEXT` generates one chapter in sequence. Only explicit reading confirmation changes the Read column.
 
