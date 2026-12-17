@@ -22,7 +22,7 @@ public final class ReleaseGate {
         if (canary.aboveBudget(10)) return Decision.ROLLBACK;
         // After both absolute-budget tests, each bad count is at most 10^6.
         long delta = canary.bad() * baseline.requests() - baseline.bad() * canary.requests();
-        boolean excess = 10_000L * delta > 5L * canary.requests() * baseline.requests();
+        boolean excess = 2_000L * delta > canary.requests() * baseline.requests();
         return excess ? Decision.ROLLBACK : Decision.PROMOTE;
     }
 
@@ -41,6 +41,12 @@ public final class ReleaseGate {
             == Decision.ROLLBACK;
         assert evaluate(new Window(1_000_000_000, 900_000), new Window(1_000_000_000, 0),
             false, true, true) == Decision.PROMOTE;
+        Window clean = new Window(1_000_000_000, 0);
+        Window edge = new Window(1_000_000_000, 1_000_000);
+        assert evaluate(clean, edge, false, true, true) == Decision.ROLLBACK;
+        assert evaluate(edge, clean, false, true, true) == Decision.PROMOTE;
+        assert evaluate(clean, new Window(1_000_000_000, 500_000), false, true, true)
+            == Decision.PROMOTE;
         try {
             new Window(4, 5);
             throw new AssertionError("invalid numerator accepted");

@@ -1,0 +1,17 @@
+# Technical remediation for Astra
+
+Baseline [independent audit](TECHNICAL_AUDIT.md) at `137b90f`. Severity labels follow the audit. Only H04 was explicitly high priority. Each correction is identified by its unique Git subject below, with abbreviated hashes in the final register. Historical generation and reading records stay unchanged.
+
+## Recovery
+
+Process H04, I05, G01, H02, G07 and A03 in order. Entries without a result are OPEN. Check HEAD against origin/main before resuming. All standalone runs use Temurin 25.0.5.1+2, UTF-8, release 25, strict lint and assertions. Maven runs use 3.9.9 offline clean verify in fresh copies.
+
+## Optional integration backlog
+
+All seven remaining [scenarios](AUDIT_BACKLOG.md) are DEFERRED ENHANCEMENT. G07 multi-broker ISR and reassignment, G08 uncertain transaction recovery, G09 TLS binding and key rotation, G10 wire propagation and exporter loss, H01 in-flight drain and DNS, H02 live admission and scaling, and I07 multi-process failover each require a wider environment than the corresponding local contracts. G07 batch offsets and H02 offline mutations are required below. I05 real lock contention is required. I04's independent race passed in the audit and is separate from these seven.
+
+## Corrections
+
+### H04 · High priority · FIXED AND VALIDATED
+
+`Fix H04 release arithmetic` updates ReleaseGate.java and the chapter proof and listing. The audit GateProbe printed PROMOTE then ROLLBACK and the new main assertion failed. Scaling the signed difference by 10,000 overflowed. Reducing the ratio to 1/2,000 keeps both operands in range under the existing guards. Strict javac and java -ea passed both billion-request directions and five-point equality. Stopping exposure still grants no authority to deploy an incompatible binary.

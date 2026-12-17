@@ -120,7 +120,7 @@ public final class ReleaseGate {
         if (canary.aboveBudget(10)) return Decision.ROLLBACK;
         // After both absolute-budget tests, each bad count is at most 10^6.
         long delta = canary.bad() * baseline.requests() - baseline.bad() * canary.requests();
-        boolean excess = 10_000L * delta > 5L * canary.requests() * baseline.requests();
+        boolean excess = 2_000L * delta > canary.requests() * baseline.requests();
         return excess ? Decision.ROLLBACK : Decision.PROMOTE;
     }
 
@@ -139,6 +139,12 @@ public final class ReleaseGate {
             == Decision.ROLLBACK;
         assert evaluate(new Window(1_000_000_000, 900_000), new Window(1_000_000_000, 0),
             false, true, true) == Decision.PROMOTE;
+        Window clean = new Window(1_000_000_000, 0);
+        Window edge = new Window(1_000_000_000, 1_000_000);
+        assert evaluate(clean, edge, false, true, true) == Decision.ROLLBACK;
+        assert evaluate(edge, clean, false, true, true) == Decision.PROMOTE;
+        assert evaluate(clean, new Window(1_000_000_000, 500_000), false, true, true)
+            == Decision.PROMOTE;
         try {
             new Window(4, 5);
             throw new AssertionError("invalid numerator accepted");
@@ -207,7 +213,7 @@ Compare baseline and candidate by zone, client population and dependency state. 
 
 Input baseline 10 bad of 20,000 and candidate 20 bad of 20,000 yields baseline 5 basis points and candidate 10. The candidate is at the absolute allowance and exceeds baseline by exactly five. The fixture allows equality, so it promotes if evidence is fresh, ample and compatible. With 21 bad it stops exposure. If baseline rises to 25 bad it holds because both comparisons come from an unhealthy period.
 
-The comparison cross-multiplies counts to avoid rounding. With counts at most 10^9 and both absolute checks passed, bad counts are at most 10^6 and the signed product fits in long. Missing metrics or incompatible rollback produce hold. A verified integrity breach stops exposure even if metrics are missing. The calculation takes constant time and memory. For a production decision check interval quality, statistical confidence and expected lag. The fixture does not set those policies.
+The comparison cross-multiplies counts to avoid rounding. With counts at most 10^9 and both absolute checks passed, bad counts are at most 10^6. Each cross product lies in [0, 10^15], so their difference has magnitude at most 10^15. Scaling it by 10,000 could reach 10^19 and wrap a signed long in either direction. Reduce five basis points to 1/2,000 first. Now the left magnitude is at most 2 × 10^18 and the request product at most 10^18. Both fit. Strict greater-than admits equality. Missing metrics or incompatible rollback produce hold. A verified integrity breach stops exposure even if metrics are missing. The calculation takes constant time and memory. For a production decision check interval quality, statistical confidence and expected lag. The fixture does not set those policies.
 
 ### 2. Plan a safe price column rename
 
@@ -246,4 +252,4 @@ Test the abort playbook on an isolated deployment with synthetic records, includ
 
 **H04 generated.** Next is [H05 — Production troubleshooting playbook](H05-production-troubleshooting-playbook.md) (P1).
 
-**Verification.** Strict Java 25 compilation and assertion checks passed for absolute and comparative release thresholds, stale evidence, minimum sample, rollback compatibility and invariant breach. Workflow fragments and deployment actions are illustrative. No hosted CI run or production release was started.
+**Verification.** At one billion requests per window, the regression run stopped exposure for 0 → 1,000,000 bad requests, promoted the reverse and admitted 0 → 500,000.  Strict Java 25 compilation and assertion checks passed for absolute and comparative release thresholds, stale evidence, minimum sample, rollback compatibility and invariant breach. Workflow fragments and deployment actions are illustrative. No hosted CI run or production release was started.
