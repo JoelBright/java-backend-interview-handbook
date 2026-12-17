@@ -276,6 +276,6 @@ Check an already submitted message, missing provider evidence, changed consent a
 
 [Previous · I02 — Payment service design](I02-payment-service-design.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**I03 generated.** Next is **I04 — E-commerce order and inventory system** (P1). Manual continuation uses `NEXT`.
+**I03 generated.** Next is [I04 — E-commerce order and inventory system](I04-e-commerce-order-and-inventory-system.md) (P1).
 
 **Verification.** Strict Java 25 build and assertions passed for separate tenant budgets, scoped key dedupe, retries, terminal failure and conflict rejection. The system design uses Kafka concepts previously verified in G07–G08. This lab simulates channel results and sends no messages.

@@ -9,3 +9,5 @@ These entries record non-blocking follow-up work for the independent audit after
 | [G09](chapters/G-microservices/G09-distributed-security.md) | Verify key overlap and sender constraints over real loopback TLS | Reject tokens with invalid certificate binding and test old/new verification during rotation |
 | [G10](chapters/G-microservices/G10-observability-and-incident-response.md) | Add two-service HTTP propagation and exporter interruption | Compare trace ancestry across the wire and show what telemetry loss does to diagnostic coverage |
 | [H01](chapters/H-cloud-operations/H01-docker-for-java-services.md) | Extend the idle stop smoke test to include in-flight requests and a peer service | Observe a bounded drain under concurrent traffic and check Compose service-name resolution |
+
+| [I04](chapters/I-system-design/I04-e-commerce-order-and-inventory-system.md) | Race release against fulfillment directly | Use independent database connections and assert that only the winning mutation can affect the stock count |
