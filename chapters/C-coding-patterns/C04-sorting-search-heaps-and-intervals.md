@@ -789,6 +789,6 @@ The unit-segment reference relies on integer endpoints within its deliberately t
 
 [Previous · C03 — Linked lists, stacks and queues](C03-linked-lists-stacks-and-queues.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**C04 generated.** Next is **C05 — Trees, graphs and backtracking** (P1). Use `NEXT` to generate C05 or `READ AND NEXT` to confirm C04 as read and generate C05.
+**C04 generated.** Next is [C05 — Trees, graphs and backtracking](C05-trees-graphs-and-backtracking.md) (P1).
 
 **Verification.** The seven listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features. All seven ran successfully, including the bounded reference checks. The complexity estimates are analytical. No production workload or concurrent mutation was tested.
