@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**63 of 68 chapters generated · 63 validated · 5 remaining · 0 read**
+**64 of 68 chapters generated · 64 validated · 4 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **I03 — Notification platform design**. Last completed is [I02](chapters/I-system-design/I02-payment-service-design.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **I04 — E-commerce order and inventory system**. Last completed is [I03](chapters/I-system-design/I03-notification-platform-design.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**I02 · COMPLETED AND VALIDATED** · Disposable PostgreSQL 17.10 passed acceptance, replay, rollback and balanced-ledger assertions. Provider operations are modeled. [Verification](chapters/I-system-design/I02-payment-service-design.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **I03 — Notification platform design**. Continue from the first incomplete row under the active Goal.
+**I03 · COMPLETED AND VALIDATED** · Strict Java 25 tenant quota, dedupe and retry checks passed. Channel providers and Kafka ingestion remain design material. [Verification](chapters/I-system-design/I03-notification-platform-design.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **I04 — E-commerce order and inventory system**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -139,13 +139,13 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume I — High-level design and technical leadership
 
-**2 of 7 chapters generated · 0 of 7 read**
+**3 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
 | I01 | [System design interview framework](chapters/I-system-design/I01-system-design-interview-framework.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | I02 | [Payment service design](chapters/I-system-design/I02-payment-service-design.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| I03 | Notification platform design | P0 | No | No | NOT STARTED |
+| I03 | [Notification platform design](chapters/I-system-design/I03-notification-platform-design.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | I04 | E-commerce order and inventory system | P1 | No | No | NOT STARTED |
 | I05 | Booking and reservation platform | P1 | No | No | NOT STARTED |
 | I06 | Modernization and technical leadership | P1 | No | No | NOT STARTED |

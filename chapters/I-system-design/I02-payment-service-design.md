@@ -320,6 +320,6 @@ Checkpoint file and row identity and verify duplicate import. Hash joins under b
 
 [Previous · I01 — System design interview framework](I01-system-design-interview-framework.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**I02 generated.** Next is **I03 — Notification platform design** (P0). Manual continuation uses `NEXT`.
+**I02 generated.** Next is [I03 — Notification platform design](I03-notification-platform-design.md) (P0).
 
 **Verification.** Disposable PostgreSQL 17.10 completed all assertions and printed `payment and ledger checks passed`. It exercised acceptance rollback, merchant identity, capture rollback, duplicate and conflicting evidence, journal balance and outgoing event counts. HTTP signatures, provider requests, concurrent transactions and settlement ingestion are explained designs. No payment provider or external database was contacted.
