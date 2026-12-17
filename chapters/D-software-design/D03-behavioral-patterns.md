@@ -869,6 +869,6 @@ CaptureObservers OK
 
 [Previous · D02 — Creational and structural patterns](D02-creational-and-structural-patterns.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**D03 generated.** Next is **D04 — Application architecture** (P1). Use `NEXT` to generate D04 or `READ AND NEXT` to confirm D03 as read and generate D04.
+**D03 generated.** Next is [D04 — Application architecture](D04-application-architecture.md) (P1).
 
 **Verification.** The six listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features and ran successfully. WorkflowCheck ran in five fresh JVMs. The examples use in-memory state and simulated provider evidence and notifications. No external payment, durable broker or multi-replica service was exercised.
