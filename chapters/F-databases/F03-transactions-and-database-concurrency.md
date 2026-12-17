@@ -475,6 +475,6 @@ A unique key alone cannot decide whether repeated payloads mean the same request
 
 [Previous · F02 — Indexing and query optimization](F02-indexing-and-query-optimization.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**F03 generated.** Next is **F04 — Data modeling and scaling** (P0). Manual continuation uses `NEXT`.
+**F03 generated.** Next is [F04 — Data modeling and scaling](F04-data-modeling-and-scaling.md) (P1).
 
 **Verification.** PostgreSQL 17.10 ran the two-session script in a disposable local container. The final run observed stale-version rejection, stale-snapshot failure, write skew at repeatable read, its prevention at serializable, a detected deadlock and a check violation. Stock 1 ended at four with version three. MySQL behavior is documentation-based and was not executed.
