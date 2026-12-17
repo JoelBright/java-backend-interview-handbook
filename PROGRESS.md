@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**38 of 68 chapters generated · 38 validated · 30 remaining · 0 read**
+**39 of 68 chapters generated · 39 validated · 29 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **F01 — SQL interview problems**. Last completed is [E11](chapters/E-spring-framework-and-boot/E11-build-dependency-and-migration.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **F02 — Indexing and query optimization**. Last completed is [F01](chapters/F-databases/F01-sql-interview-problems.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**E11 · COMPLETED AND VALIDATED** · Maven clean verify passed four migration tests, dependency tree checked, Gradle inspected class 69.0 offline. Volume E complete. [Verification](chapters/E-spring-framework-and-boot/E11-build-dependency-and-migration.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **F01 — SQL interview problems**. Continue from the first incomplete row under the active Goal.
+**F01 · COMPLETED AND VALIDATED** · Ten SQL checks passed on PostgreSQL 17.10 in a network-isolated container. [Verification](chapters/F-databases/F01-sql-interview-problems.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **F02 — Indexing and query optimization**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -95,11 +95,11 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume F — Databases and persistence
 
-**0 of 5 chapters generated · 0 of 5 read**
+**1 of 5 chapters generated · 0 of 5 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
-| F01 | SQL interview problems | P0 | No | No | NOT STARTED |
+| F01 | [SQL interview problems](chapters/F-databases/F01-sql-interview-problems.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | F02 | Indexing and query optimization | P0 | No | No | NOT STARTED |
 | F03 | Transactions and database concurrency | P0 | No | No | NOT STARTED |
 | F04 | Data modeling and scaling | P1 | No | No | NOT STARTED |

@@ -554,6 +554,6 @@ class UpgradeTest {
 
 [Previous · E10 — Spring testing](E10-spring-testing.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E11 generated.** Volume E ends here. Next is **F01 — SQL interview problems** (P0). Manual continuation uses `NEXT`.
+**E11 generated.** Next is [F01 — SQL interview problems](../F-databases/F01-sql-interview-problems.md) (P0).
 
 **Verification.** Maven 3.9.9 clean verify built the plain JAR on Temurin 25.0.5.1+2 and passed four tests. Dependency plugin 3.8.1 produced the inspected graph. Gradle 8.10.2 ran offline on Temurin 21.0.5 and reported Rules.class 69.0. The tests exercise the migrated configuration only. No legacy release, production rollout or Gradle Java 25 build was executed.
