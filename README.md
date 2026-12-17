@@ -39,6 +39,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - D01 · [SOLID and design principles](chapters/D-software-design/D01-solid-and-design-principles.md)
 - D02 · [Creational and structural patterns](chapters/D-software-design/D02-creational-and-structural-patterns.md)
+- D03 · [Behavioral patterns](chapters/D-software-design/D03-behavioral-patterns.md)
 
 ## Reading and running examples
 

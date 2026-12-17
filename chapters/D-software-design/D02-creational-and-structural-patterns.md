@@ -841,6 +841,6 @@ ReportRequest OK
 
 [Previous · D01 — SOLID and design principles](D01-solid-and-design-principles.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**D02 generated.** Next is **D03 — Behavioral patterns** (P0). Use `NEXT` to generate D03 or `READ AND NEXT` to confirm D02 as read and generate D03.
+**D02 generated.** Next is [D03 — Behavioral patterns](D03-behavioral-patterns.md) (P0).
 
 **Verification.** All six listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features and ran successfully. Storage and grants were simulated. CatalogCheck ran in five fresh JVMs. Each run observed one catalog across 256 callers. No external storage, Spring context or multi-replica deployment was tested.
