@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**40 of 68 chapters generated · 40 validated · 28 remaining · 0 read**
+**41 of 68 chapters generated · 41 validated · 27 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **F03 — Transactions and database concurrency**. Last completed is [F02](chapters/F-databases/F02-indexing-and-query-optimization.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **F04 — Data modeling and scaling**. Last completed is [F03](chapters/F-databases/F03-transactions-and-database-concurrency.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**F02 · COMPLETED AND VALIDATED** · Six actual plans and eight result assertions verified on 100,000 synthetic orders in PostgreSQL 17.10. [Verification](chapters/F-databases/F02-indexing-and-query-optimization.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **F03 — Transactions and database concurrency**. Continue from the first incomplete row under the active Goal.
+**F03 · COMPLETED AND VALIDATED** · PostgreSQL 17.10 two-session script passed including 40001, 40P01, 23514 and final inventory checks. [Verification](chapters/F-databases/F03-transactions-and-database-concurrency.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **F04 — Data modeling and scaling**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -95,13 +95,13 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume F — Databases and persistence
 
-**2 of 5 chapters generated · 0 of 5 read**
+**3 of 5 chapters generated · 0 of 5 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
 | F01 | [SQL interview problems](chapters/F-databases/F01-sql-interview-problems.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | F02 | [Indexing and query optimization](chapters/F-databases/F02-indexing-and-query-optimization.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| F03 | Transactions and database concurrency | P0 | No | No | NOT STARTED |
+| F03 | [Transactions and database concurrency](chapters/F-databases/F03-transactions-and-database-concurrency.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | F04 | Data modeling and scaling | P1 | No | No | NOT STARTED |
 | F05 | Caching and NoSQL choices | P1 | No | No | NOT STARTED |
 

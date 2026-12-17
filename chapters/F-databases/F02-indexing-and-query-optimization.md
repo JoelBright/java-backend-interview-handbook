@@ -374,6 +374,6 @@ The experiment models two sequential observations with an intervening commit. It
 
 [Previous · F01 — SQL interview problems](F01-sql-interview-problems.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**F02 generated.** Next is **F03 — Transactions and database concurrency** (P0). Manual continuation uses `NEXT`.
+**F02 generated.** Next is [F03 — Transactions and database concurrency](F03-transactions-and-database-concurrency.md) (P0).
 
 **Verification.** PostgreSQL 17.10 executed six EXPLAIN ANALYZE statements and eight assertions on an isolated temporary table. The fixture validated page equivalence, the hourly counts and behavior after an insert. No production workload, plan stability across versions or universal timing improvement is claimed.
