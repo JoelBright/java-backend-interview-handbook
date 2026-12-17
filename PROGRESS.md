@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**62 of 68 chapters generated · 62 validated · 6 remaining · 0 read**
+**63 of 68 chapters generated · 63 validated · 5 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **I02 — Payment service design**. Last completed is [I01](chapters/I-system-design/I01-system-design-interview-framework.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **I03 — Notification platform design**. Last completed is [I02](chapters/I-system-design/I02-payment-service-design.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**I01 · COMPLETED AND VALIDATED** · Strict Java 25 projection and storage estimate checks passed. Architecture and workloads are synthetic. [Verification](chapters/I-system-design/I01-system-design-interview-framework.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **I02 — Payment service design**. Continue from the first incomplete row under the active Goal.
+**I02 · COMPLETED AND VALIDATED** · Disposable PostgreSQL 17.10 passed acceptance, replay, rollback and balanced-ledger assertions. Provider operations are modeled. [Verification](chapters/I-system-design/I02-payment-service-design.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **I03 — Notification platform design**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -139,12 +139,12 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume I — High-level design and technical leadership
 
-**1 of 7 chapters generated · 0 of 7 read**
+**2 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
 | I01 | [System design interview framework](chapters/I-system-design/I01-system-design-interview-framework.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| I02 | Payment service design | P0 | No | No | NOT STARTED |
+| I02 | [Payment service design](chapters/I-system-design/I02-payment-service-design.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | I03 | Notification platform design | P0 | No | No | NOT STARTED |
 | I04 | E-commerce order and inventory system | P1 | No | No | NOT STARTED |
 | I05 | Booking and reservation platform | P1 | No | No | NOT STARTED |

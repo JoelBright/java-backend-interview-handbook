@@ -120,6 +120,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - I01 · [System design interview framework](chapters/I-system-design/I01-system-design-interview-framework.md) · [Runnable lab](examples/I01-system-design-interview-framework/)
 
+- I02 · [Payment service design](chapters/I-system-design/I02-payment-service-design.md) · [Runnable lab](examples/I02-payment-service-design/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

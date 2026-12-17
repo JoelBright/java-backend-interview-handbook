@@ -263,6 +263,6 @@ Test older, matching, newer and absent projection values as in the Java model. W
 
 [Previous · H05 — Production troubleshooting playbook](../H-cloud-operations/H05-production-troubleshooting-playbook.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**I01 generated.** Next is **I02 — Payment service design** (P0). Manual continuation uses `NEXT`.
+**I01 generated.** Next is [I02 — Payment service design](I02-payment-service-design.md) (P0).
 
 **Verification.** Strict Java 25 compilation and assertions passed for independent projections, monotonic state, duplicate and conflicting input, read floors and storage arithmetic. Load, recovery, API and persistence designs are analytical. No parcel service was deployed.
