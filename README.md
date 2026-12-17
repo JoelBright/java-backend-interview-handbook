@@ -74,6 +74,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - F04 · [Data modeling and scaling](chapters/F-databases/F04-data-modeling-and-scaling.md) · [Runnable lab](examples/F04-data-modeling-and-scaling/)
 
+- F05 · [Caching and NoSQL choices](chapters/F-databases/F05-caching-and-nosql-choices.md) · [Runnable lab](examples/F05-caching-and-nosql-choices/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

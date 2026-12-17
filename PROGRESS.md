@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**42 of 68 chapters generated · 42 validated · 26 remaining · 0 read**
+**43 of 68 chapters generated · 43 validated · 25 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **F05 — Caching and NoSQL choices**. Last completed is [F04](chapters/F-databases/F04-data-modeling-and-scaling.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G01 — Architecture evolution and service boundaries**. Last completed is [F05](chapters/F-databases/F05-caching-and-nosql-choices.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**F04 · COMPLETED AND VALIDATED** · PostgreSQL 17.10 verified tenant isolation, partition boundaries, migration and four reconciled totals. [Verification](chapters/F-databases/F04-data-modeling-and-scaling.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **F05 — Caching and NoSQL choices**. Continue from the first incomplete row under the active Goal.
+**F05 · COMPLETED AND VALIDATED** · Redis 7.4.9 and Elasticsearch 8.14.3 passed isolated cache and search checks. Volume F complete. [Verification](chapters/F-databases/F05-caching-and-nosql-choices.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G01 — Architecture evolution and service boundaries**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -95,7 +95,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume F — Databases and persistence
 
-**4 of 5 chapters generated · 0 of 5 read**
+**5 of 5 chapters generated · 0 of 5 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -103,7 +103,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | F02 | [Indexing and query optimization](chapters/F-databases/F02-indexing-and-query-optimization.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | F03 | [Transactions and database concurrency](chapters/F-databases/F03-transactions-and-database-concurrency.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | F04 | [Data modeling and scaling](chapters/F-databases/F04-data-modeling-and-scaling.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
-| F05 | Caching and NoSQL choices | P1 | No | No | NOT STARTED |
+| F05 | [Caching and NoSQL choices](chapters/F-databases/F05-caching-and-nosql-choices.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
 
 ## Volume G — Microservices and distributed systems
 

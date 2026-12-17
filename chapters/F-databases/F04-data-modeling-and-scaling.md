@@ -455,6 +455,6 @@ A zero-line sale is retained through a left join and a zero fallback. For a real
 
 [Previous · F03 — Transactions and database concurrency](F03-transactions-and-database-concurrency.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**F04 generated.** Next is **F05 — Caching and NoSQL choices** (P1). Manual continuation uses `NEXT`.
+**F04 generated.** Next is [F05 — Caching and NoSQL choices](F05-caching-and-nosql-choices.md) (P1).
 
 **Verification.** PostgreSQL 17.10 ran the isolated schema, failure checks, partition plan, backfill, contract step and final reconciliation. The SQL executed sequentially. No concurrent rollout, replica cluster, sharded service, Flyway or Liquibase execution was performed.
