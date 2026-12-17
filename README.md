@@ -41,6 +41,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 - D02 · [Creational and structural patterns](chapters/D-software-design/D02-creational-and-structural-patterns.md)
 - D03 · [Behavioral patterns](chapters/D-software-design/D03-behavioral-patterns.md)
 - D04 · [Application architecture](chapters/D-software-design/D04-application-architecture.md)
+- D05 · [LLD interview case studies](chapters/D-software-design/D05-lld-interview-case-studies.md)
 
 ## Reading and running examples
 

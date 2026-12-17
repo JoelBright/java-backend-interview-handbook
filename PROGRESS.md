@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**26 chapters generated · 0 read**
+**27 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **D05 — LLD interview case studies**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **E01 — Spring IoC and dependency injection**.
 
 ## Volume A — Core Java and language foundations
 
@@ -49,7 +49,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume D — Software design and low-level design
 
-**4 of 5 chapters generated · 0 of 5 read**
+**5 of 5 chapters generated · 0 of 5 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | D02 | [Creational and structural patterns](chapters/D-software-design/D02-creational-and-structural-patterns.md) | Yes | No |
 | D03 | [Behavioral patterns](chapters/D-software-design/D03-behavioral-patterns.md) | Yes | No |
 | D04 | [Application architecture](chapters/D-software-design/D04-application-architecture.md) | Yes | No |
-| D05 | LLD interview case studies | No | No |
+| D05 | [LLD interview case studies](chapters/D-software-design/D05-lld-interview-case-studies.md) | Yes | No |
 
 `NEXT` generates one chapter in sequence. Only explicit reading confirmation changes the Read column.
 

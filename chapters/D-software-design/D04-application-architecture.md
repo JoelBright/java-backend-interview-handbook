@@ -827,6 +827,6 @@ The latch permits contention without guaranteeing simultaneous execution. The fo
 
 [Previous · D03 — Behavioral patterns](D03-behavioral-patterns.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**D04 generated.** Next is **D05 — LLD interview case studies** (P0). Use `NEXT` to generate D05 or `READ AND NEXT` to confirm D04 as read and generate D05.
+**D04 generated.** Next is [D05 — LLD interview case studies](D05-lld-interview-case-studies.md) (P0).
 
 **Verification.** Six source files compiled in dependency order with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features. Demo and BookingCheck ran successfully. The dependency analysis used jdeps and the verification harness ran in five fresh JVMs. The HTTP contract and durable transaction design are illustrative. No live server, database, broker or multi-replica service was tested.
