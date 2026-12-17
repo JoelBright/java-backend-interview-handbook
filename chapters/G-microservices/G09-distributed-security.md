@@ -353,6 +353,6 @@ class ServiceAccessTest {
 
 [Previous · G08 — Reliable message processing](G08-reliable-message-processing.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G09 generated.** Next is **G10 — Observability and incident response** (P0). Manual continuation uses `NEXT`.
+**G09 generated.** Next is [G10 — Observability and incident response](G10-observability-and-incident-response.md) (P0).
 
 **Verification.** Java 25 Maven clean verify passed two JUnit tests with zero failures, errors or skips. The decoder verified signatures and token claims against locally generated keys. The application decision exercised exact scope, workload and tenant checks. OAuth flows, network enforcement, certificate rotation and key distribution are reviewed designs outside this unit-level fixture.
