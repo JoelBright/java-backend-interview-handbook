@@ -68,6 +68,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - F01 · [SQL interview problems](chapters/F-databases/F01-sql-interview-problems.md) · [Runnable lab](examples/F01-sql-interview-problems/)
 
+- F02 · [Indexing and query optimization](chapters/F-databases/F02-indexing-and-query-optimization.md) · [Runnable lab](examples/F02-indexing-and-query-optimization/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

@@ -429,6 +429,6 @@ The script checks both the running sequence and the previous values. Anonymous r
 
 [Previous · E11 — Build, dependency and migration](../E-spring-framework-and-boot/E11-build-dependency-and-migration.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**F01 generated.** Next is **F02 — Indexing and query optimization** (P0). Manual continuation uses `NEXT`.
+**F01 generated.** Next is [F02 — Indexing and query optimization](F02-indexing-and-query-optimization.md) (P0).
 
 **Verification.** The isolated script ran on PostgreSQL 17.10, returned the shown results, passed ten assertions and rolled back. The negative control reproduced the nullable NOT IN result. Other dialects, production volumes and time zones beyond the UTC fixture were not executed.
