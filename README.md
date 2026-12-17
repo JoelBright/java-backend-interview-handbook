@@ -90,6 +90,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - G06 · [Distributed transactions and Sagas](chapters/G-microservices/G06-distributed-transactions-and-sagas.md) · [Runnable lab](examples/G06-distributed-transactions-and-sagas/)
 
+- G07 · [Event-driven architecture and Kafka](chapters/G-microservices/G07-event-driven-architecture-and-kafka.md) · [Runnable lab](examples/G07-event-driven-architecture-and-kafka/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

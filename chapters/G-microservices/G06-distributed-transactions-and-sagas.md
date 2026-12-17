@@ -420,6 +420,6 @@ Test 42 committing first, worker death before publication, lost acknowledgement,
 
 [Previous · G05 — Distributed data and consistency](G05-distributed-data-and-consistency.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G06 generated.** Next is **G07 — Event-driven architecture and Kafka** (P0). Manual continuation uses `NEXT`.
+**G06 generated.** Next is [G07 — Event-driven architecture and Kafka](G07-event-driven-architecture-and-kafka.md) (P0).
 
 **Verification.** The isolated runner on PostgreSQL 17.10 printed `saga checks passed`. After the initial pass the producer cancellation was guarded with UPDATE RETURNING and tested twice. The full rerun passed. One session exercised transaction boundaries, conflicts, rollbacks and delivery permutations. Concurrent writers, separate servers, a live relay, CDC, two-phase commit and the provider are design discussions.
