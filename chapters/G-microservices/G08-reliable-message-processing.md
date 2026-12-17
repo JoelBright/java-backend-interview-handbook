@@ -354,6 +354,6 @@ class TransactionalWorkerTest {
 
 [Previous · G07 — Event-driven architecture and Kafka](G07-event-driven-architecture-and-kafka.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G08 generated.** Next is **G09 — Distributed security** (P0). Manual continuation uses `NEXT`.
+**G08 generated.** Next is [G09 — Distributed security](G09-distributed-security.md) (P0).
 
 **Verification.** Java 25 Maven clean verify passed one integration test with zero failures, errors or skips against a disposable cp-kafka:7.6.1 broker. The test verified abort, redelivery, commit, offset advancement and isolation-dependent visibility. SQL, courier, retry topic and RabbitMQ paths are worked designs. The broker exercise does not simulate a lost commit response or multi-broker recovery.

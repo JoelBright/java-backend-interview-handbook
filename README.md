@@ -94,6 +94,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - G08 · [Reliable message processing](chapters/G-microservices/G08-reliable-message-processing.md) · [Runnable lab](examples/G08-reliable-message-processing/)
 
+- G09 · [Distributed security](chapters/G-microservices/G09-distributed-security.md) · [Runnable lab](examples/G09-distributed-security/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.
