@@ -102,6 +102,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - G12 · [Scaling and reliability engineering](chapters/G-microservices/G12-scaling-and-reliability-engineering.md) · [Runnable lab](examples/G12-scaling-and-reliability-engineering/)
 
+- G13 · [Advanced distributed architecture patterns](chapters/G-microservices/G13-advanced-distributed-architecture-patterns.md) · [Runnable lab](examples/G13-advanced-distributed-architecture-patterns/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

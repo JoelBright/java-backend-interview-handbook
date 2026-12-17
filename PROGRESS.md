@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**55 of 68 chapters generated · 55 validated · 13 remaining · 0 read**
+**56 of 68 chapters generated · 56 validated · 12 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G13 — Advanced distributed architecture patterns**. Last completed is [G12](chapters/G-microservices/G12-scaling-and-reliability-engineering.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **H01 — Docker for Java services**. Last completed is [G13](chapters/G-microservices/G13-advanced-distributed-architecture-patterns.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**G12 · COMPLETED AND VALIDATED** · Strict Java 25 compilation and deterministic queue, expiry, isolation and backlog checks passed. [Verification](chapters/G-microservices/G12-scaling-and-reliability-engineering.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G13 — Advanced distributed architecture patterns**. Continue from the first incomplete row under the active Goal.
+**G13 · COMPLETED AND VALIDATED** · Strict Java 25 event replay lab passed append, gap, duplicate, conflict and rebuild checks. Regional deployment is conceptual. [Verification](chapters/G-microservices/G13-advanced-distributed-architecture-patterns.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **H01 — Docker for Java services**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -107,7 +107,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume G — Microservices and distributed systems
 
-**12 of 13 chapters generated · 0 of 13 read**
+**13 of 13 chapters generated · 0 of 13 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -123,7 +123,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | G10 | [Observability and incident response](chapters/G-microservices/G10-observability-and-incident-response.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G11 | [Microservice testing and evolution](chapters/G-microservices/G11-microservice-testing-and-evolution.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
 | G12 | [Scaling and reliability engineering](chapters/G-microservices/G12-scaling-and-reliability-engineering.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
-| G13 | Advanced distributed architecture patterns | P2 | No | No | NOT STARTED |
+| G13 | [Advanced distributed architecture patterns](chapters/G-microservices/G13-advanced-distributed-architecture-patterns.md) | P2 | Yes | No | COMPLETED AND VALIDATED |
 
 ## Volume H — Cloud, deployment and operations
 

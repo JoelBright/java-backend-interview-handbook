@@ -263,6 +263,6 @@ Identify the largest actionable interval and repeat. The 11-minute data recovery
 
 [Previous · G11 — Microservice testing and evolution](G11-microservice-testing-and-evolution.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G12 generated.** Next is **G13 — Advanced distributed architecture patterns** (P2). Manual continuation uses `NEXT`.
+**G12 generated.** Next is [G13 — Advanced distributed architecture patterns](G13-advanced-distributed-architecture-patterns.md) (P2).
 
 **Verification.** Strict Java 25 compilation and assertion-enabled execution passed the queue, expiry, monotonic time, partition isolation and backlog checks. The scan uses O(q) time per tick for q queued jobs and O(q) stored work. Kubernetes scaling, production capacity and disaster recovery timings are analytical examples.
