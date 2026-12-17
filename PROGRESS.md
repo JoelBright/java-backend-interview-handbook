@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**20 chapters generated · 0 read**
+**21 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C06 — Dynamic programming and greedy**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **C07 — Java Streams coding and SQL-style aggregation**.
 
 ## Volume A — Core Java and language foundations
 
@@ -35,7 +35,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume C — Coding interview patterns
 
-**5 of 7 chapters generated · 0 of 7 read**
+**6 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | C03 | [Linked lists, stacks and queues](chapters/C-coding-patterns/C03-linked-lists-stacks-and-queues.md) | Yes | No |
 | C04 | [Sorting, search, heaps and intervals](chapters/C-coding-patterns/C04-sorting-search-heaps-and-intervals.md) | Yes | No |
 | C05 | [Trees, graphs and backtracking](chapters/C-coding-patterns/C05-trees-graphs-and-backtracking.md) | Yes | No |
-| C06 | Dynamic programming and greedy | No | No |
+| C06 | [Dynamic programming and greedy](chapters/C-coding-patterns/C06-dynamic-programming-and-greedy.md) | Yes | No |
 | C07 | Java Streams coding and SQL-style aggregation | No | No |
 
 `NEXT` generates one chapter in sequence. Only explicit reading confirmation changes the Read column.

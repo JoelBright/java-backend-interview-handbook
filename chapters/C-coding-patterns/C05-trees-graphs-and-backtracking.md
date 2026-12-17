@@ -915,6 +915,6 @@ These enumerations are exhaustive within the stated bounds. They do not measure 
 
 [Previous · C04 — Sorting, search, heaps and intervals](C04-sorting-search-heaps-and-intervals.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**C05 generated.** Next is **C06 — Dynamic programming and greedy** (P0). Use `NEXT` to generate C06 or `READ AND NEXT` to confirm C05 as read and generate C06.
+**C05 generated.** Next is [C06 — Dynamic programming and greedy](C06-dynamic-programming-and-greedy.md) (P0).
 
 **Verification.** All seven listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features. All seven ran successfully, including the bounded reference checks. The examples use stable single-threaded inputs. No live deployment was performed.
