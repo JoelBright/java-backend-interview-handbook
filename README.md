@@ -76,6 +76,10 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - F05 · [Caching and NoSQL choices](chapters/F-databases/F05-caching-and-nosql-choices.md) · [Runnable lab](examples/F05-caching-and-nosql-choices/)
 
+## Volume G — Microservices and distributed systems
+
+- G01 · [Architecture evolution and service boundaries](chapters/G-microservices/G01-architecture-evolution-and-service-boundaries.md) · [Runnable lab](examples/G01-architecture-evolution-and-service-boundaries/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

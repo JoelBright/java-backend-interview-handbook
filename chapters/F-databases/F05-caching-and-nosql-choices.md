@@ -480,6 +480,6 @@ Test a lost invalidation, late fill, stale search update, duplicate event, delet
 
 [Previous · F04 — Data modeling and scaling](F04-data-modeling-and-scaling.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**F05 generated.** Volume F ends here. Next is **G01 — Architecture evolution and service boundaries** (P0). Manual continuation uses `NEXT`.
+**F05 generated.** Next is [G01 — Architecture evolution and service boundaries](../G-microservices/G01-architecture-evolution-and-service-boundaries.md) (P0).
 
 **Verification.** Local Redis 7.4.9 passed cache-hit, stale refill, expiry and conditional release checks. Elasticsearch 8.14.3 passed direct retrieval, before/after refresh and scoped search checks with a temporary identity inside an isolated container. Document stores, wide-column stores, multi-node recovery and integrated checkout were discussed conceptually.

@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**43 of 68 chapters generated · 43 validated · 25 remaining · 0 read**
+**44 of 68 chapters generated · 44 validated · 24 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G01 — Architecture evolution and service boundaries**. Last completed is [F05](chapters/F-databases/F05-caching-and-nosql-choices.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G02 — Service communication and API design**. Last completed is [G01](chapters/G-microservices/G01-architecture-evolution-and-service-boundaries.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**F05 · COMPLETED AND VALIDATED** · Redis 7.4.9 and Elasticsearch 8.14.3 passed isolated cache and search checks. Volume F complete. [Verification](chapters/F-databases/F05-caching-and-nosql-choices.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G01 — Architecture evolution and service boundaries**. Continue from the first incomplete row under the active Goal.
+**G01 · COMPLETED AND VALIDATED** · Strict Java 25 compilation and assertion-enabled reservation cutover, replay and reverse migration passed. [Verification](chapters/G-microservices/G01-architecture-evolution-and-service-boundaries.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G02 — Service communication and API design**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -107,11 +107,11 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume G — Microservices and distributed systems
 
-**0 of 13 chapters generated · 0 of 13 read**
+**1 of 13 chapters generated · 0 of 13 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
-| G01 | Architecture evolution and service boundaries | P0 | No | No | NOT STARTED |
+| G01 | [Architecture evolution and service boundaries](chapters/G-microservices/G01-architecture-evolution-and-service-boundaries.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G02 | Service communication and API design | P0 | No | No | NOT STARTED |
 | G03 | Discovery, gateways and configuration | P0 | No | No | NOT STARTED |
 | G04 | Resilience and failure handling | P0 | No | No | NOT STARTED |
