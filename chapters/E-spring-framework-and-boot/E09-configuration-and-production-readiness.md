@@ -646,6 +646,6 @@ class ReadinessTest {
 
 [Previous · E08 — Scheduling, asynchronous and reactive Spring](E08-scheduling-asynchronous-and-reactive-spring.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E09 generated.** Next is **E10 — Spring testing** (P0). Manual continuation uses `NEXT`.
+**E09 generated.** Next is [E10 — Spring testing](E10-spring-testing.md) (P0).
 
 **Verification.** Maven 3.9.9 clean verify on Temurin 25.0.5.1+2 passed all six tests. The suite exercised real loopback HTTP, configuration binding, invalid context startup, health groups, Micrometer counters and context closure. No secrets, database pool, external monitoring system or live orchestrator were used. Capacity numbers are illustrative.
