@@ -54,6 +54,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - E06 · [Spring transaction management](chapters/E-spring-framework-and-boot/E06-spring-transaction-management.md) · [Runnable lab](examples/E06-spring-transaction-management/)
 
+- E07 · [Spring Security](chapters/E-spring-framework-and-boot/E07-spring-security.md) · [Runnable lab](examples/E07-spring-security/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

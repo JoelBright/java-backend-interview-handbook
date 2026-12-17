@@ -713,6 +713,6 @@ class LedgerTest {
 
 [Previous · E05 — Spring Data JPA and Hibernate](E05-spring-data-jpa-and-hibernate.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E06 generated.** Next is **E07 — Spring Security** (P0). Manual continuation uses `NEXT`.
+**E06 generated.** Next is [E07 — Spring Security](E07-spring-security.md) (P0).
 
 **Verification.** Maven 3.9.9 clean verify passed all 11 tests with Temurin 25.0.5.1+2 and a disposable PostgreSQL 17 container. Tests executed real commits, rollbacks, savepoints and two-connection reads. A local callback simulated delivery and acknowledgement loss. No broker, payment provider, concurrent relay workers or distributed transaction coordinator were used.
