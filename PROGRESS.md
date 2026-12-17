@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**27 chapters generated · 0 read**
+**28 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **E01 — Spring IoC and dependency injection**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **E02 — Spring Boot internals**.
 
 ## Volume A — Core Java and language foundations
 
@@ -58,6 +58,24 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | D03 | [Behavioral patterns](chapters/D-software-design/D03-behavioral-patterns.md) | Yes | No |
 | D04 | [Application architecture](chapters/D-software-design/D04-application-architecture.md) | Yes | No |
 | D05 | [LLD interview case studies](chapters/D-software-design/D05-lld-interview-case-studies.md) | Yes | No |
+
+## Volume E — Spring Framework and Spring Boot
+
+**1 of 11 chapters generated · 0 of 11 read**
+
+| ID | Chapter | Generated | Read |
+|---|---|---|---|
+| E01 | [Spring IoC and dependency injection](chapters/E-spring-framework-and-boot/E01-spring-ioc-and-dependency-injection.md) | Yes | No |
+| E02 | Spring Boot internals | No | No |
+| E03 | AOP and proxies | No | No |
+| E04 | Spring MVC and REST APIs | No | No |
+| E05 | Spring Data JPA and Hibernate | No | No |
+| E06 | Spring transaction management | No | No |
+| E07 | Spring Security | No | No |
+| E08 | Scheduling, asynchronous and reactive Spring | No | No |
+| E09 | Configuration and production readiness | No | No |
+| E10 | Spring testing | No | No |
+| E11 | Build, dependency and migration | No | No |
 
 `NEXT` generates one chapter in sequence. Only explicit reading confirmation changes the Read column.
 

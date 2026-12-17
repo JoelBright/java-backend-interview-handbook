@@ -43,6 +43,10 @@ Self-study material for senior Java developers, technical leads and architects. 
 - D04 · [Application architecture](chapters/D-software-design/D04-application-architecture.md)
 - D05 · [LLD interview case studies](chapters/D-software-design/D05-lld-interview-case-studies.md)
 
+## Volume E — Spring Framework and Spring Boot
+
+- E01 · [Spring IoC and dependency injection](chapters/E-spring-framework-and-boot/E01-spring-ioc-and-dependency-injection.md) · [Maven lab](examples/E01-spring-ioc/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

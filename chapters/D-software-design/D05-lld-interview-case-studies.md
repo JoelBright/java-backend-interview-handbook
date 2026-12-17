@@ -1070,6 +1070,6 @@ The first two concurrency tests hold the original sender inside a scripted adapt
 
 [Previous · D04 — Application architecture](D04-application-architecture.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**D05 completes generation of Volume D.** Next is **E01 — Spring IoC and dependency injection** (P0), opening Volume E on Spring Framework and Spring Boot. Use `NEXT` to generate E01 or `READ AND NEXT` to confirm D05 as read and generate E01.
+**D05 completes generation of Volume D.** Next is [E01 — Spring IoC and dependency injection](../E-spring-framework-and-boot/E01-spring-ioc-and-dependency-injection.md) (P0), opening Volume E on Spring Framework and Spring Boot.
 
 **Verification.** The five listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features. All five programs ran successfully. CaseChecks ran in five fresh JVMs. The examples use local state, simulated transports and controlled time. No live payment, notification, HTTP endpoint or distributed datastore was exercised.
