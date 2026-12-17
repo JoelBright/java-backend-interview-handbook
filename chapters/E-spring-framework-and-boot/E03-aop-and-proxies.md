@@ -580,6 +580,6 @@ class BookingTest {
 
 [Previous · E02 — Spring Boot internals](E02-spring-boot-internals.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E03 generated.** Next is **E04 — Spring MVC and REST APIs** (P0). Use `NEXT` to generate E04 or `READ AND NEXT` to confirm E03 as read and generate E04.
+**E03 generated.** Next is [E04 — Spring MVC and REST APIs](E04-spring-mvc-and-rest-apis.md) (P0).
 
 **Verification.** Maven compiled and packaged the Java 25 project without preview features. All ten Spring context tests passed, including both proxy strategies, Boot's default and the disabled control. The two self-call cases also passed in isolation. The security, transaction, retry and asynchronous scenarios are design examples. This lab does not exercise those integrations or measure throughput.

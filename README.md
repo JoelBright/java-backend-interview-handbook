@@ -48,6 +48,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 - E01 · [Spring IoC and dependency injection](chapters/E-spring-framework-and-boot/E01-spring-ioc-and-dependency-injection.md) · [Maven lab](examples/E01-spring-ioc/)
 - E02 · [Spring Boot internals](chapters/E-spring-framework-and-boot/E02-spring-boot-internals.md) · [Maven lab](examples/E02-boot-internals/)
 - E03 · [AOP and proxies](chapters/E-spring-framework-and-boot/E03-aop-and-proxies.md) · [Maven lab](examples/E03-aop-and-proxies/)
+- E04 · [Spring MVC and REST APIs](chapters/E-spring-framework-and-boot/E04-spring-mvc-and-rest-apis.md) · [Maven lab](examples/E04-spring-mvc-and-rest-apis/)
 
 ## Reading and running examples
 
