@@ -84,6 +84,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - G03 · [Discovery, gateways and configuration](chapters/G-microservices/G03-discovery-gateways-and-configuration.md) · [Runnable lab](examples/G03-discovery-gateways-and-configuration/)
 
+- G04 · [Resilience and failure handling](chapters/G-microservices/G04-resilience-and-failure-handling.md) · [Runnable lab](examples/G04-resilience-and-failure-handling/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

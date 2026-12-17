@@ -396,6 +396,6 @@ Repeat with new and existing connections during a staged rollout. Check that adm
 
 [Previous · G02 — Service communication and API design](G02-service-communication-and-api-design.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G03 generated.** Next is **G04 — Resilience and failure handling** (P0). Manual continuation uses `NEXT`.
+**G03 generated.** Next is [G04 — Resilience and failure handling](G04-resilience-and-failure-handling.md) (P0).
 
 **Verification.** The Java 25 program compiled with strict lint and passed the assertion-enabled routing, draining, revision, expiry and recovery checks. The simulation used no network. The Kubernetes resource, BFF, DNS and service mesh sections are design examples. No cluster was modified.
