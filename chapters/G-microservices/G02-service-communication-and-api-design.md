@@ -601,6 +601,6 @@ class WireTest {
 
 [Previous · G01 — Architecture evolution and service boundaries](G01-architecture-evolution-and-service-boundaries.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G02 generated.** Next is **G03 — Discovery, gateways and configuration** (P0). Manual continuation uses `NEXT`.
+**G02 generated.** Next is [G03 — Discovery, gateways and configuration](G03-discovery-gateways-and-configuration.md) (P0).
 
 **Verification.** Maven 3.9.9 clean verify on Temurin 25.0.5.1+2 passed four loopback HTTP tests with no failures, errors or skips. The tests reproduced a client timeout after a recorded decision, replay, conflicting input, validation and reader compatibility. No gRPC channel, durable store or message broker participated.

@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**45 of 68 chapters generated · 45 validated · 23 remaining · 0 read**
+**46 of 68 chapters generated · 46 validated · 22 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G03 — Discovery, gateways and configuration**. Last completed is [G02](chapters/G-microservices/G02-service-communication-and-api-design.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **G04 — Resilience and failure handling**. Last completed is [G03](chapters/G-microservices/G03-discovery-gateways-and-configuration.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**G02 · COMPLETED AND VALIDATED** · Four Maven HTTP tests passed including a response timeout, replay and strict versus tolerant readers. [Verification](chapters/G-microservices/G02-service-communication-and-api-design.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G03 — Discovery, gateways and configuration**. Continue from the first incomplete row under the active Goal.
+**G03 · COMPLETED AND VALIDATED** · Strict Java 25 build and deterministic routing checks passed. Kubernetes and mesh behavior is conceptual. [Verification](chapters/G-microservices/G03-discovery-gateways-and-configuration.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **G04 — Resilience and failure handling**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -107,13 +107,13 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume G — Microservices and distributed systems
 
-**2 of 13 chapters generated · 0 of 13 read**
+**3 of 13 chapters generated · 0 of 13 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
 | G01 | [Architecture evolution and service boundaries](chapters/G-microservices/G01-architecture-evolution-and-service-boundaries.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G02 | [Service communication and API design](chapters/G-microservices/G02-service-communication-and-api-design.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| G03 | Discovery, gateways and configuration | P0 | No | No | NOT STARTED |
+| G03 | [Discovery, gateways and configuration](chapters/G-microservices/G03-discovery-gateways-and-configuration.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | G04 | Resilience and failure handling | P0 | No | No | NOT STARTED |
 | G05 | Distributed data and consistency | P0 | No | No | NOT STARTED |
 | G06 | Distributed transactions and Sagas | P0 | No | No | NOT STARTED |
