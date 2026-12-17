@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**29 chapters generated · 0 read**
+**30 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **E03 — AOP and proxies**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **E04 — Spring MVC and REST APIs**.
 
 ## Volume A — Core Java and language foundations
 
@@ -61,13 +61,13 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume E — Spring Framework and Spring Boot
 
-**2 of 11 chapters generated · 0 of 11 read**
+**3 of 11 chapters generated · 0 of 11 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|---|---|
 | E01 | [Spring IoC and dependency injection](chapters/E-spring-framework-and-boot/E01-spring-ioc-and-dependency-injection.md) | Yes | No |
 | E02 | [Spring Boot internals](chapters/E-spring-framework-and-boot/E02-spring-boot-internals.md) | Yes | No |
-| E03 | AOP and proxies | No | No |
+| E03 | [AOP and proxies](chapters/E-spring-framework-and-boot/E03-aop-and-proxies.md) | Yes | No |
 | E04 | Spring MVC and REST APIs | No | No |
 | E05 | Spring Data JPA and Hibernate | No | No |
 | E06 | Spring transaction management | No | No |

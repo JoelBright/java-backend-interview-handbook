@@ -884,6 +884,6 @@ The integration test starts the application from the Maven test classpath. A sep
 
 [Previous · E01 — Spring IoC and dependency injection](E01-spring-ioc-and-dependency-injection.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E02 generated.** Next is **E03 — AOP and proxies** (P0). Use `NEXT` to generate E03 or `READ AND NEXT` to confirm E02 as read and generate E03.
+**E02 generated.** Next is [E03 — AOP and proxies](E03-aop-and-proxies.md) (P0).
 
 **Verification.** Maven 3.9.9 built the project using Temurin 25.0.5.1+2 with release 25 and no preview features. The runtime reported Boot 3.5.16, Framework 6.2.19 and Tomcat 10.1.55. Nine focused tests and three real servlet-server tests passed. The executable JAR was inspected and launched separately with debug reporting. Loopback requests returned 200 with LAB-7 when explicitly enabled and 503 with labels unavailable when disabled. No remote services, production endpoints or performance benchmarks were used.
