@@ -35,6 +35,10 @@ Self-study material for senior Java developers, technical leads and architects. 
 - C06 · [Dynamic programming and greedy](chapters/C-coding-patterns/C06-dynamic-programming-and-greedy.md)
 - C07 · [Java Streams coding and SQL-style aggregation](chapters/C-coding-patterns/C07-java-streams-coding-and-sql-style-aggregation.md)
 
+## Volume D — Software design and low-level design
+
+- D01 · [SOLID and design principles](chapters/D-software-design/D01-solid-and-design-principles.md)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

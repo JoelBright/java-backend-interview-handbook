@@ -950,6 +950,6 @@ The verified run matched 7,850 rows across 1,025 snapshots, including the openin
 
 [Previous · C06 — Dynamic programming and greedy](C06-dynamic-programming-and-greedy.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**C07 completes generation of Volume C.** Next is **D01 — SOLID and design principles** (P0), opening Volume D on software design and low-level design. Use `NEXT` to generate D01 or `READ AND NEXT` to confirm C07 as read and generate D01.
+**C07 completes generation of Volume C.** Next is [D01 — SOLID and design principles](../D-software-design/D01-solid-and-design-principles.md) (P0), opening Volume D on software design and low-level design.
 
 **Verification.** All seven Java listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features and ran successfully. Both SQL result sets were compared with the Java output for the sample and all 1,024 generated assignments using Python's SQLite 3.45.3 in memory. The verification covers these bounded datasets and one SQL dialect. No production payroll data or performance benchmark was used.

@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**22 chapters generated · 0 read**
+**23 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **D01 — SOLID and design principles**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **D02 — Creational and structural patterns**.
 
 ## Volume A — Core Java and language foundations
 
@@ -46,6 +46,18 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 | C05 | [Trees, graphs and backtracking](chapters/C-coding-patterns/C05-trees-graphs-and-backtracking.md) | Yes | No |
 | C06 | [Dynamic programming and greedy](chapters/C-coding-patterns/C06-dynamic-programming-and-greedy.md) | Yes | No |
 | C07 | [Java Streams coding and SQL-style aggregation](chapters/C-coding-patterns/C07-java-streams-coding-and-sql-style-aggregation.md) | Yes | No |
+
+## Volume D — Software design and low-level design
+
+**1 of 5 chapters generated · 0 of 5 read**
+
+| ID | Chapter | Generated | Read |
+|---|---|---|---|
+| D01 | [SOLID and design principles](chapters/D-software-design/D01-solid-and-design-principles.md) | Yes | No |
+| D02 | Creational and structural patterns | No | No |
+| D03 | Behavioral patterns | No | No |
+| D04 | Application architecture | No | No |
+| D05 | LLD interview case studies | No | No |
 
 `NEXT` generates one chapter in sequence. Only explicit reading confirmation changes the Read column.
 
