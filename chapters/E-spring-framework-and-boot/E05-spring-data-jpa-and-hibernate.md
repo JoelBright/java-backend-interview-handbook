@@ -760,6 +760,6 @@ class SalesTest {
 
 [Previous · E04 — Spring MVC and REST APIs](E04-spring-mvc-and-rest-apis.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E05 generated.** Next is **E06 — Spring transaction management** (P0). Manual continuation uses `NEXT`.
+**E05 generated.** Next is [E06 — Spring transaction management](E06-spring-transaction-management.md) (P0).
 
 **Verification.** Maven 3.9.9 clean verify ran all nine tests on Temurin 25.0.5.1+2 and disposable PostgreSQL 17.10 without failures, errors or skips. The read plans prepared 4, 1 and 1 statements. The NOWAIT test observed 55P03. A focused batch trace showed 16, 16 and 3 inserts. These tests use an isolated schema and deterministic transaction ordering. The service fragment, pagination design and operational scenarios are illustrative. No production benchmark was run.
