@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**34 of 68 chapters generated · 34 validated · 34 remaining · 0 read**
+**35 of 68 chapters generated · 35 validated · 33 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **E08 — Scheduling, asynchronous and reactive Spring**. Last completed is [E07](chapters/E-spring-framework-and-boot/E07-spring-security.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **E09 — Configuration and production readiness**. Last completed is [E08](chapters/E-spring-framework-and-boot/E08-scheduling-asynchronous-and-reactive-spring.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**E07 · COMPLETED AND VALIDATED** · Maven clean verify passed 17/17 MockMvc and security cases with local keys. [Verification](chapters/E-spring-framework-and-boot/E07-spring-security.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **E08 — Scheduling, asynchronous and reactive Spring**. Continue from the first incomplete row under the active Goal.
+**E08 · COMPLETED AND VALIDATED** · Maven clean verify passed 9/9 tests using loopback Netty, real scheduling and controlled demand. [Verification](chapters/E-spring-framework-and-boot/E08-scheduling-asynchronous-and-reactive-spring.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **E09 — Configuration and production readiness**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -77,7 +77,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume E — Spring Framework and Spring Boot
 
-**7 of 11 chapters generated · 0 of 11 read**
+**8 of 11 chapters generated · 0 of 11 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -88,7 +88,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | E05 | [Spring Data JPA and Hibernate](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | E06 | [Spring transaction management](chapters/E-spring-framework-and-boot/E06-spring-transaction-management.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | E07 | [Spring Security](chapters/E-spring-framework-and-boot/E07-spring-security.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| E08 | Scheduling, asynchronous and reactive Spring | P1 | No | No | NOT STARTED |
+| E08 | [Scheduling, asynchronous and reactive Spring](chapters/E-spring-framework-and-boot/E08-scheduling-asynchronous-and-reactive-spring.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
 | E09 | Configuration and production readiness | P0 | No | No | NOT STARTED |
 | E10 | Spring testing | P0 | No | No | NOT STARTED |
 | E11 | Build, dependency and migration | P1 | No | No | NOT STARTED |

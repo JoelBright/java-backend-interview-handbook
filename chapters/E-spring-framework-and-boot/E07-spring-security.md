@@ -634,6 +634,6 @@ class AccessTest {
 
 [Previous · E06 — Spring transaction management](E06-spring-transaction-management.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E07 generated.** Next is **E08 — Scheduling, asynchronous and reactive Spring** (P1). Manual continuation uses `NEXT`.
+**E07 generated.** Next is [E08 — Scheduling, asynchronous and reactive Spring](E08-scheduling-asynchronous-and-reactive-spring.md) (P1).
 
 **Verification.** Temurin 25.0.5.1+2 and Maven 3.9.9 clean verify passed all 17 cases with zero failures, errors or skips. The in-process tests used generated RSA keys, Spring's JWT decoder, security filters, method advice and password encoder. Browser identities were simulated. OAuth redirects, refresh rotation, live key discovery and a real identity provider were outside the lab.
