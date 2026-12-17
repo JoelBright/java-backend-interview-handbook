@@ -387,6 +387,6 @@ class ConsumerCompatibilityTest {
 
 [Previous · G10 — Observability and incident response](G10-observability-and-incident-response.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G11 generated.** Next is **G12 — Scaling and reliability engineering** (P1). Manual continuation uses `NEXT`.
+**G11 generated.** Next is [G12 — Scaling and reliability engineering](G12-scaling-and-reliability-engineering.md) (P1).
 
 **Verification.** Maven clean verify on Java 25 passed three tests with zero failures, errors or skips. Both consumers used the current HTTP provider on loopback backed by a disposable PostgreSQL 17 container. Virtual fixtures checked the prior response shape, malformed stock and a 503. Pact publication, schema registry and chaos deployment remain design examples.
