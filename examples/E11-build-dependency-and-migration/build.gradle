@@ -1,0 +1,26 @@
+import java.util.jar.JarFile
+
+plugins {
+    id 'base'
+}
+
+def artifact = layout.projectDirectory.file('target/e11-upgrade-1.0.0.jar')
+tasks.register('verifyArtifact') {
+    inputs.file(artifact)
+    doLast {
+        new JarFile(artifact.asFile).withCloseable { jar ->
+            def entry = jar.getJarEntry('handbook/upgrade/Rules.class')
+            if (entry == null) throw new GradleException('Missing Rules.class')
+            new DataInputStream(jar.getInputStream(entry)).withCloseable { data ->
+                if (data.readInt() != (int) 0xCAFEBABE) throw new GradleException('Bad class header')
+                int minor = data.readUnsignedShort()
+                int major = data.readUnsignedShort()
+                if (major != 69 || minor != 0) throw new GradleException("Unexpected ${major}.${minor}")
+                println "Verified Rules.class ${major}.${minor}"
+            }
+        }
+    }
+}
+tasks.named('check') {
+    dependsOn tasks.named('verifyArtifact')
+}

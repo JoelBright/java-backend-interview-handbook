@@ -696,6 +696,6 @@ class BookingServerTest implements ReservationContract {
 
 [Previous · E09 — Configuration and production readiness](E09-configuration-and-production-readiness.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E10 generated.** Next is **E11 — Build, dependency and migration** (P1). Manual continuation uses `NEXT`.
+**E10 generated.** Next is [E11 — Build, dependency and migration](E11-build-dependency-and-migration.md) (P1).
 
 **Verification.** Maven 3.9.9 clean verify on Temurin 25.0.5.1+2 passed four unit invocations, three MVC slice tests and four full-server tests on disposable PostgreSQL. The suite passed again after configuring the test JVM agent, without the earlier dynamic Mockito attachment warning. No live consumer environment, external contract broker or production database was used.
