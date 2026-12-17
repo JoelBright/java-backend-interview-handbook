@@ -1,8 +1,8 @@
 # Java backend interview handbook
 
-**23 chapters generated · 0 read**
+**24 chapters generated · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **D02 — Creational and structural patterns**.
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). Next to generate is **D03 — Behavioral patterns**.
 
 ## Volume A — Core Java and language foundations
 
@@ -49,12 +49,12 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Volume D — Software design and low-level design
 
-**1 of 5 chapters generated · 0 of 5 read**
+**2 of 5 chapters generated · 0 of 5 read**
 
 | ID | Chapter | Generated | Read |
 |---|---|---|---|
 | D01 | [SOLID and design principles](chapters/D-software-design/D01-solid-and-design-principles.md) | Yes | No |
-| D02 | Creational and structural patterns | No | No |
+| D02 | [Creational and structural patterns](chapters/D-software-design/D02-creational-and-structural-patterns.md) | Yes | No |
 | D03 | Behavioral patterns | No | No |
 | D04 | Application architecture | No | No |
 | D05 | LLD interview case studies | No | No |

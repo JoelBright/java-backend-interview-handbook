@@ -38,6 +38,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 ## Volume D — Software design and low-level design
 
 - D01 · [SOLID and design principles](chapters/D-software-design/D01-solid-and-design-principles.md)
+- D02 · [Creational and structural patterns](chapters/D-software-design/D02-creational-and-structural-patterns.md)
 
 ## Reading and running examples
 

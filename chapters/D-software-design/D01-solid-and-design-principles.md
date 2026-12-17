@@ -685,6 +685,6 @@ Two adapters passed, faulty timeout mapping detected
 
 [Previous · C07 — Java Streams coding and SQL-style aggregation](../C-coding-patterns/C07-java-streams-coding-and-sql-style-aggregation.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**D01 generated.** Next is **D02 — Creational and structural patterns** (P0). Use `NEXT` to generate D02 or `READ AND NEXT` to confirm D01 as read and generate D02.
+**D01 generated.** Next is [D02 — Creational and structural patterns](D02-creational-and-structural-patterns.md) (P0).
 
 **Verification.** The five listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features and ran successfully. The provider contract exercised scripted responses only. No live payment, persistent retry store or distributed concurrency test was involved.
