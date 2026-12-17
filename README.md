@@ -58,6 +58,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - E08 · [Scheduling, asynchronous and reactive Spring](chapters/E-spring-framework-and-boot/E08-scheduling-asynchronous-and-reactive-spring.md) · [Runnable lab](examples/E08-scheduling-asynchronous-and-reactive-spring/)
 
+- E09 · [Configuration and production readiness](chapters/E-spring-framework-and-boot/E09-configuration-and-production-readiness.md) · [Runnable lab](examples/E09-configuration-and-production-readiness/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

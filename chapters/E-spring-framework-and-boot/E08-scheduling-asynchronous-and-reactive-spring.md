@@ -649,6 +649,6 @@ class DispatchTest {
 
 [Previous · E07 — Spring Security](E07-spring-security.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E08 generated.** Next is **E09 — Configuration and production readiness** (P0). Manual continuation uses `NEXT`.
+**E08 generated.** Next is [E09 — Configuration and production readiness](E09-configuration-and-production-readiness.md) (P0).
 
 **Verification.** Maven 3.9.9 clean verify on Temurin 25.0.5.1+2 passed nine tests without failures, errors or skips. Both clients contacted embedded Netty over loopback. The scheduler and bounded executor ran locally. Virtual time was used only for the reactive timer case. The multi-replica designs and capacity estimates are illustrative.
