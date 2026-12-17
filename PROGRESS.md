@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**59 of 68 chapters generated · 59 validated · 9 remaining · 0 read**
+**60 of 68 chapters generated · 60 validated · 8 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **H04 — CI/CD and safe releases**. Last completed is [H03](chapters/H-cloud-operations/H03-aws-microservice-architecture.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **H05 — Production troubleshooting playbook**. Last completed is [H04](chapters/H-cloud-operations/H04-ci-cd-and-safe-releases.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**H03 · COMPLETED AND VALIDATED** · Strict Java 25 fanout, idempotency and one-zone-loss capacity simulation passed. AWS deployment remains conceptual. [Verification](chapters/H-cloud-operations/H03-aws-microservice-architecture.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **H04 — CI/CD and safe releases**. Continue from the first incomplete row under the active Goal.
+**H04 · COMPLETED AND VALIDATED** · Strict Java 25 release gate model passed threshold, evidence and abort checks. No hosted CI or release triggered. [Verification](chapters/H-cloud-operations/H04-ci-cd-and-safe-releases.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **H05 — Production troubleshooting playbook**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -127,14 +127,14 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume H — Cloud, deployment and operations
 
-**3 of 5 chapters generated · 0 of 5 read**
+**4 of 5 chapters generated · 0 of 5 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
 | H01 | [Docker for Java services](chapters/H-cloud-operations/H01-docker-for-java-services.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | H02 | [Kubernetes fundamentals and troubleshooting](chapters/H-cloud-operations/H02-kubernetes-fundamentals-and-troubleshooting.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | H03 | [AWS microservice architecture](chapters/H-cloud-operations/H03-aws-microservice-architecture.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
-| H04 | CI/CD and safe releases | P1 | No | No | NOT STARTED |
+| H04 | [CI/CD and safe releases](chapters/H-cloud-operations/H04-ci-cd-and-safe-releases.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
 | H05 | Production troubleshooting playbook | P1 | No | No | NOT STARTED |
 
 ## Volume I — High-level design and technical leadership

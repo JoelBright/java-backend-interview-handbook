@@ -277,6 +277,6 @@ Test under maximum deployment size, provider delay and database failover. Do not
 
 [Previous · H02 — Kubernetes fundamentals and troubleshooting](H02-kubernetes-fundamentals-and-troubleshooting.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**H03 generated.** Next is **H04 — CI/CD and safe releases** (P1). Manual continuation uses `NEXT`.
+**H03 generated.** Next is [H04 — CI/CD and safe releases](H04-ci-cd-and-safe-releases.md) (P1).
 
 **Verification.** Strict Java 25 build and assertions passed for fanout, lost acknowledgement, semantic replay, conflicting event and AZ capacity boundaries. Infrastructure routing, service behavior and recovery are reviewed architecture. No AWS service was provisioned.

@@ -112,6 +112,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - H03 · [AWS microservice architecture](chapters/H-cloud-operations/H03-aws-microservice-architecture.md) · [Runnable lab](examples/H03-aws-microservice-architecture/)
 
+- H04 · [CI/CD and safe releases](chapters/H-cloud-operations/H04-ci-cd-and-safe-releases.md) · [Runnable lab](examples/H04-ci-cd-and-safe-releases/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.
