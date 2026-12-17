@@ -694,6 +694,8 @@ Primary references include the [Oracle LTS roadmap](https://www.oracle.com/java/
 
 ## 13. Navigation and verification
 
+[Next · A08](A08-reflection-annotations-and-io.md)
+
 [Previous · A06 — Functional Java and Streams](A06-functional-java-and-streams.md) · [Volume A progress](../../PROGRESS.md)
 
 **A07 generated.** Next is **A08 — Reflection, annotations and I/O** (P1), the final chapter of Volume A. Use `NEXT` to generate it or `READ AND NEXT` to confirm A07 as read and generate A08.

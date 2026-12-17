@@ -677,6 +677,8 @@ See [ScopedValue and binding lifetime](https://docs.oracle.com/en/java/javase/25
 
 ## 13. Navigation and verification
 
+[Next · A05](A05-collections-and-internals.md)
+
 [Previous · A03 — Strings and exception handling](A03-strings-and-exception-handling.md) · [Volume A progress](../../PROGRESS.md)
 
 **A04 generated.** Reading status is tracked separately. Next recommended chapter is **A05 — Collections and internals** (P0). Use `NEXT` to generate A05 or `READ AND NEXT` to confirm A04 as read and generate A05.

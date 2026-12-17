@@ -630,6 +630,8 @@ See [JDK 24 changes](https://docs.oracle.com/en/java/javase/25/migrate/significa
 
 ## 13. Navigation and verification
 
+[Next · A06](A06-functional-java-and-streams.md)
+
 [Previous · A04 — Generics and type system](A04-generics-and-type-system.md) · [Volume A progress](../../PROGRESS.md)
 
 **A05 generated.** Reading is tracked independently. The next chapter is **A06 — Functional Java and Streams** (P0). Use `NEXT` to generate it or `READ AND NEXT` to confirm A05 as read and generate A06.

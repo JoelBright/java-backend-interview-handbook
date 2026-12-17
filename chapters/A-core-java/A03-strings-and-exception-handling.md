@@ -846,6 +846,8 @@ See [the Java 22 and 23 language changes](https://docs.oracle.com/en/java/javase
 
 ## 13. Navigation and verification
 
+[Previous · A02](A02-oop-and-object-contracts.md) · [Next · A04](A04-generics-and-type-system.md)
+
 - A03 generated; reading completion unconfirmed.
 - A01 and A02 previously generated; reading completion unconfirmed.
 - Next recommended chapter: **A04 — Generics and type system** (P0), covering bounds, wildcards, PECS, invariance, erasure, generic methods, raw types and heap pollution.

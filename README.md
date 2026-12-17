@@ -141,3 +141,5 @@ Read the Markdown directly in the repository. To run a standalone example, copy 
 ## Maintaining the handbook
 
 Use [the reusable prompt](Java_Interview_Handbook_Reusable_Prompt.md) with the syllabus and [progress record](PROGRESS.md). Generating a chapter leaves its reading status unchanged. The [LTS update guide](LTS_UPDATES.md) explains how to preserve older examples when Java evolves.
+
+The [generation audit](GENERATION_AUDIT.md) records handbook-wide checks. The [independent audit backlog](AUDIT_BACKLOG.md) lists optional follow-up work.

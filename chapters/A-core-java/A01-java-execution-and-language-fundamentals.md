@@ -743,6 +743,8 @@ Sources include [Java language changes by release](https://docs.oracle.com/en/ja
 
 ## 13. Navigation and chapter completion
 
+[Next · A02](A02-oop-and-object-contracts.md)
+
 - Generated: **A01 — Java execution and language fundamentals**.
 - Reading status: not confirmed.
 - Next recommended: **A02 — OOP and object contracts** (P0): encapsulation, inheritance, abstraction, polymorphism, interfaces vs abstract classes, overloading/overriding, composition, equals/hashCode, Comparable/Comparator, immutability and records.

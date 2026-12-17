@@ -8,17 +8,17 @@ Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-funda
 
 ## Recovery checkpoint
 
-**I07 · COMPLETED AND VALIDATED** · Strict Java 25 escrow and failover fence checks passed. Final chapter is ready for the handbook consistency audit. [Verification](chapters/I-system-design/I07-multi-region-and-advanced-architecture.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. All chapters complete. Continue from the first incomplete row under the active Goal.
+**I07 · COMPLETED AND VALIDATED** · Strict Java 25 escrow and failover model passed. All 68 chapters have been generated and validated. [Final generation audit](GENERATION_AUDIT.md) · [Independent audit backlog](AUDIT_BACKLOG.md). Reading progress remains separate.
 
 ## Audit baseline
 
-The recovery check matched all 68 IDs, titles and priorities in order, verified the 31 completed README entries and resolved 465 local references. The only unfinished links were the draft E05 anchors for sections 8, 10 and 11. Resolve these when writing the corresponding sections. Raw E05 logs remain local under the lab directory as `e05-full-build.log` and `e05-batch-trace.log`. The durable results above travel with Git.
+The recovery check matched all 68 IDs, titles and priorities in order, verified the 31 completed README entries and resolved 465 local references. The only unfinished links were the draft E05 anchors for sections 8, 10 and 11. These draft anchors were completed during the Goal. Raw E05 logs remain local under the lab directory as `e05-full-build.log` and `e05-batch-trace.log`. The durable results above travel with Git.
 
 At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VALIDATED, 1 IN PROGRESS, 36 NOT STARTED and 0 BLOCKED. The table below is the live record. Generated and Read remain separate. An activated Goal continues automatically. Manual `NEXT` still requests one chapter. Only explicit confirmation changes Read.
 
 - **A01–D05** · Reviewed the numbered sections, embedded Java examples, LTS markers and chapter verification records. Original execution evidence is preserved in each chapter. [Java 25 maintenance evidence](LTS_UPDATES.md#java-25-verification-record) covers 40 earlier programs plus five new ones. B06 records separate preview testing.
 - **E01–E04** · All 33 lab files matched their chapter listings. Recorded full suite counts were 12, 12, 10 and 17. Some local reports reflect later focused runs. Chapter verification records distinguish application runs, HTTP checks and illustrative cases.
-- **Scope** · Historical validation is credited where the chapter documents successful checks. This audit did not rerun all prior programs or independently revalidate every historical claim. Reopen only specific deficiencies or stale evidence. E05 tests passed but its chapter remains incomplete.
+- **Scope** · Historical validation is credited where the chapter documents successful checks. This audit did not rerun all prior programs or independently revalidate every historical claim. Reopen only specific deficiencies or stale evidence. At preparation, E05 tests had passed while its chapter was incomplete.
 
 ## Volume A — Core Java and language foundations
 

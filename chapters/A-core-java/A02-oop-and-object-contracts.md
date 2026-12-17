@@ -824,6 +824,8 @@ See [Java 25 flexible constructor bodies](https://docs.oracle.com/en/java/javase
 
 ## 13. Navigation and completion
 
+[Previous · A01](A01-java-execution-and-language-fundamentals.md) · [Next · A03](A03-strings-and-exception-handling.md)
+
 - A01 — Java execution and language fundamentals: generated; reading not confirmed.
 - A02 — OOP and object contracts: generated; reading not confirmed.
 - Next: **A03 — Strings and exception handling** (P0), covering string pool, immutability, StringBuilder, checked/unchecked exceptions, try-with-resources, suppressed exceptions and custom exception design.
