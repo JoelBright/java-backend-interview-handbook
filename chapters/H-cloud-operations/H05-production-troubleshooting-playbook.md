@@ -234,6 +234,6 @@ Before mitigation, 700 arrivals and 400 durable completions per minute grow back
 
 [Previous · H04 — CI/CD and safe releases](H04-ci-cd-and-safe-releases.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**H05 generated.** Next is **I01 — System design interview framework** (P0). Manual continuation uses `NEXT`.
+**H05 generated.** Next is [I01 — System design interview framework](../I-system-design/I01-system-design-interview-framework.md) (P0).
 
 **Verification.** Strict Java 25 build and assertions passed with combined symptom, recovery, sparse data and invalid observation fixtures. No live database, Kafka cluster, JVM process or cloud environment was observed or modified. Commands and production timings are illustrative.

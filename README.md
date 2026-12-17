@@ -116,6 +116,10 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - H05 · [Production troubleshooting playbook](chapters/H-cloud-operations/H05-production-troubleshooting-playbook.md) · [Runnable lab](examples/H05-production-troubleshooting-playbook/)
 
+## Volume I — High-level design and technical leadership
+
+- I01 · [System design interview framework](chapters/I-system-design/I01-system-design-interview-framework.md) · [Runnable lab](examples/I01-system-design-interview-framework/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

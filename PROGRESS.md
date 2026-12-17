@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**61 of 68 chapters generated · 61 validated · 7 remaining · 0 read**
+**62 of 68 chapters generated · 62 validated · 6 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **I01 — System design interview framework**. Last completed is [H05](chapters/H-cloud-operations/H05-production-troubleshooting-playbook.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **I02 — Payment service design**. Last completed is [I01](chapters/I-system-design/I01-system-design-interview-framework.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**H05 · COMPLETED AND VALIDATED** · Strict Java 25 synthetic multi-signal triage and recovery checks passed. Live diagnostic procedures are illustrative. [Verification](chapters/H-cloud-operations/H05-production-troubleshooting-playbook.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **I01 — System design interview framework**. Continue from the first incomplete row under the active Goal.
+**I01 · COMPLETED AND VALIDATED** · Strict Java 25 projection and storage estimate checks passed. Architecture and workloads are synthetic. [Verification](chapters/I-system-design/I01-system-design-interview-framework.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **I02 — Payment service design**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -139,11 +139,11 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume I — High-level design and technical leadership
 
-**0 of 7 chapters generated · 0 of 7 read**
+**1 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
-| I01 | System design interview framework | P0 | No | No | NOT STARTED |
+| I01 | [System design interview framework](chapters/I-system-design/I01-system-design-interview-framework.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | I02 | Payment service design | P0 | No | No | NOT STARTED |
 | I03 | Notification platform design | P0 | No | No | NOT STARTED |
 | I04 | E-commerce order and inventory system | P1 | No | No | NOT STARTED |
