@@ -30,6 +30,7 @@ Self-study material for senior Java developers, technical leads and architects. 
 - C01 · [Complexity, arrays and hashing](chapters/C-coding-patterns/C01-complexity-arrays-and-hashing.md)
 - C02 · [Strings, pointers and windows](chapters/C-coding-patterns/C02-strings-pointers-and-windows.md)
 - C03 · [Linked lists, stacks and queues](chapters/C-coding-patterns/C03-linked-lists-stacks-and-queues.md)
+- C04 · [Sorting, search, heaps and intervals](chapters/C-coding-patterns/C04-sorting-search-heaps-and-intervals.md)
 
 ## Reading and running examples
 

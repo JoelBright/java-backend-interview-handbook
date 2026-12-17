@@ -806,6 +806,6 @@ The graph reference uses 99 as an unreachable sentinel because every finite shor
 
 [Previous · C02 — Strings, pointers and windows](C02-strings-pointers-and-windows.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**C03 generated.** Next is **C04 — Sorting, search, heaps and intervals** (P0). Use `NEXT` to generate C04 or `READ AND NEXT` to confirm C03 as read and generate C04.
+**C03 generated.** Next is [C04 — Sorting, search, heaps and intervals](C04-sorting-search-heaps-and-intervals.md) (P0).
 
 **Verification.** All seven listings compiled with Temurin 25.0.5.1+2 using `-encoding UTF-8 --release 25 -Xlint:all -Werror` without preview features. All seven ran successfully, including the bounded cross-checks. The examples assume stable input and single-threaded traversal. No concurrency or production load tests were performed.
