@@ -316,6 +316,6 @@ A conditional write that merely allows equal grants could overwrite the report w
 
 [Previous · G04 — Resilience and failure handling](G04-resilience-and-failure-handling.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G05 generated.** Next is **G06 — Distributed transactions and Sagas** (P0). Manual continuation uses `NEXT`.
+**G05 generated.** Next is [G06 — Distributed transactions and Sagas](G06-distributed-transactions-and-sagas.md) (P0).
 
 **Verification.** Strict Java 25 compilation and assertion-enabled execution printed the expected success line. Checks include constrained reads with an unreachable leader, newer unseen writes, duplicate and out-of-order snapshots, conflicts, invalid floors and stale grants. Histories and quorum examples are analytical. No replicated server, network partition or live lease service was used.
