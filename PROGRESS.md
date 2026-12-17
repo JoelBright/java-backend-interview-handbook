@@ -1,14 +1,14 @@
 # Java backend interview handbook
 
-**67 of 68 chapters generated · 67 validated · 1 remaining · 0 read**
+**68 of 68 chapters generated · 68 validated · 0 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **I07 — Multi-region and advanced architecture**. Last completed is [I06](chapters/I-system-design/I06-modernization-and-technical-leadership.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). All chapters complete. Last completed is [I07](chapters/I-system-design/I07-multi-region-and-advanced-architecture.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**I06 · COMPLETED AND VALIDATED** · Strict Java 25 migration parity, ownership epoch and rollback decision checks passed. Modernization case is fictional. [Verification](chapters/I-system-design/I06-modernization-and-technical-leadership.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **I07 — Multi-region and advanced architecture**. Continue from the first incomplete row under the active Goal.
+**I07 · COMPLETED AND VALIDATED** · Strict Java 25 escrow and failover fence checks passed. Final chapter is ready for the handbook consistency audit. [Verification](chapters/I-system-design/I07-multi-region-and-advanced-architecture.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. All chapters complete. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -139,7 +139,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume I — High-level design and technical leadership
 
-**6 of 7 chapters generated · 0 of 7 read**
+**7 of 7 chapters generated · 0 of 7 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -149,7 +149,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | I04 | [E-commerce order and inventory system](chapters/I-system-design/I04-e-commerce-order-and-inventory-system.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
 | I05 | [Booking and reservation platform](chapters/I-system-design/I05-booking-and-reservation-platform.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
 | I06 | [Modernization and technical leadership](chapters/I-system-design/I06-modernization-and-technical-leadership.md) | P1 | Yes | No | COMPLETED AND VALIDATED |
-| I07 | Multi-region and advanced architecture | P2 | No | No | NOT STARTED |
+| I07 | [Multi-region and advanced architecture](chapters/I-system-design/I07-multi-region-and-advanced-architecture.md) | P2 | Yes | No | COMPLETED AND VALIDATED |
 
 [Handbook contents](README.md) · A08 uses Java 25 directly. The earlier seven chapters include the updates below.
 

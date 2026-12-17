@@ -237,6 +237,6 @@ For a real story gather a redacted decision record, test evidence and a metric d
 
 [Previous · I05 — Booking and reservation platform](I05-booking-and-reservation-platform.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**I06 generated.** Next is **I07 — Multi-region and advanced architecture** (P2). Manual continuation uses `NEXT`.
+**I06 generated.** Next is [I07 — Multi-region and advanced architecture](I07-multi-region-and-advanced-architecture.md) (P2).
 
 **Verification.** Strict Java 25 build and assertions passed for parity, missing quiescence, stale epochs, compatible cutover and reverse transfer. Data migration, organizational decisions and the project story are fictional designs or training examples.
