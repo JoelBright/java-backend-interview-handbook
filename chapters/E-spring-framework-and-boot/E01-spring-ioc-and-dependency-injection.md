@@ -863,6 +863,6 @@ Each class has six tests. The diagnostic class expects four failed context start
 
 [Previous · D05 — LLD interview case studies](../D-software-design/D05-lld-interview-case-studies.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E01 generated.** Next is **E02 — Spring Boot internals** (P0). Use `NEXT` to generate E02 or `READ AND NEXT` to confirm E01 as read and generate E02.
+**E01 generated.** Next is [E02 — Spring Boot internals](E02-spring-boot-internals.md) (P0).
 
 **Verification.** Maven 3.9.9 built the project on Temurin 25.0.5.1+2 with release 25 and no preview flags. The test runtime reported Spring Boot 3.5.16 and Spring Framework 6.2.19. All 12 JUnit Jupiter tests passed. The packaged Boot application and the standalone annotation context both ran successfully. The senders are local simulations. No real email, SMS, database or HTTP traffic was used.
