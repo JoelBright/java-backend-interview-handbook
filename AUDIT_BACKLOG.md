@@ -11,3 +11,5 @@ These entries record non-blocking follow-up work for the independent audit after
 | [H01](chapters/H-cloud-operations/H01-docker-for-java-services.md) | Extend the idle stop smoke test to include in-flight requests and a peer service | Observe a bounded drain under concurrent traffic and check Compose service-name resolution |
 
 | [I04](chapters/I-system-design/I04-e-commerce-order-and-inventory-system.md) | Race release against fulfillment directly | Use independent database connections and assert that only the winning mutation can affect the stock count |
+
+| [I05](chapters/I-system-design/I05-booking-and-reservation-platform.md) | Test database-clock eligibility under actual lock contention | Hold a conflicting row lock across expiry and check the production decision timestamp, late payment and reclaim behavior |

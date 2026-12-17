@@ -375,6 +375,6 @@ class InventoryTest {
 
 [Previous · I03 — Notification platform design](I03-notification-platform-design.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**I04 generated.** Next is **I05 — Booking and reservation platform** (P1). Manual continuation uses `NEXT`.
+**I04 generated.** Next is [I05 — Booking and reservation platform](I05-booking-and-reservation-platform.md) (P1).
 
 **Verification.** Maven clean verify on Java 25 passed two PostgreSQL 17 Testcontainers tests with zero failures, errors or skips. Tested independent competing claims, exact-one hold, duplicate replay, key conflict, repeated release and consumed-hold protection. Cross-warehouse Saga, provider calls and physical fulfillment are illustrative.

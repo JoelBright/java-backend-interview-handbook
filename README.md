@@ -126,6 +126,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - I04 · [E-commerce order and inventory system](chapters/I-system-design/I04-e-commerce-order-and-inventory-system.md) · [Runnable lab](examples/I04-e-commerce-order-and-inventory-system/)
 
+- I05 · [Booking and reservation platform](chapters/I-system-design/I05-booking-and-reservation-platform.md) · [Runnable lab](examples/I05-booking-and-reservation-platform/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.
