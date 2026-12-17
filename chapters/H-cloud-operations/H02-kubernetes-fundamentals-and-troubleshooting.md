@@ -470,6 +470,6 @@ Fix the cause and watch fresh rollout conditions and normalized restart count. R
 
 [Previous · H01 — Docker for Java services](H01-docker-for-java-services.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**H02 generated.** Next is **H03 — AWS microservice architecture** (P1). Manual continuation uses `NEXT`.
+**H02 generated.** Next is [H03 — AWS microservice architecture](H03-aws-microservice-architecture.md) (P1).
 
 **Verification.** Python ran three passing tests and kubectl 1.36.1 rendered five resources offline with the intended namespace. Both deliberate negative tests passed. The H01 container was exercised separately. API server admission, scheduling, controller behavior and ingress or autoscaling are design material here.
