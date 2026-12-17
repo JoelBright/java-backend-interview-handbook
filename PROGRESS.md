@@ -1,22 +1,14 @@
 # Java backend interview handbook
 
-**31 of 68 chapters generated · 31 validated · 37 remaining · 0 read**
+**32 of 68 chapters generated · 32 validated · 36 remaining · 0 read**
 
-Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is [E05 — Spring Data JPA and Hibernate](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md). Last completed is [E04](chapters/E-spring-framework-and-boot/E04-spring-mvc-and-rest-apis.md).
+Next to read is [A01](chapters/A-core-java/A01-java-execution-and-language-fundamentals.md). First incomplete is **E06 — Spring transaction management**. Last completed is [E05](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md).
 
 [Handbook](README.md) · [Master plan](Java_Spring_Boot_Microservices_Interview_Master_Plan.md) · [Project instructions](AGENTS.md) · [Goal and state definitions](GOALS.md) · [Java 25 updates](#java-25-lts-updates)
 
 ## Recovery checkpoint
 
-**2026-12-17 · Preparation only · E05 IN PROGRESS.** No autonomous run started during this handoff. Resume only under an explicitly activated Goal or a direct generation request. The last completed chapter commit was `ceb63a5` on `main`. The preparation checkpoint includes the E05 draft and lab. Use `git status -sb -uall` and `git log -3 --oneline` to identify newer local work and verify sync against `origin/main`.
-
-- **Saved text** · [E05 draft](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md) contains sections 1–4 and the opening of section 5 through “Complete build, mappings and repository”. The last sentence ends “For a deployed service use reviewed migrations and schema validation.” No lab listing has been inserted yet.
-- **Saved implementation** · [Maven build](examples/E05-spring-data-jpa-and-hibernate/pom.xml), [test configuration](examples/E05-spring-data-jpa-and-hibernate/src/test/resources/application.properties), four Java types in [handbook.sales](examples/E05-spring-data-jpa-and-hibernate/src/main/java/handbook/sales/) and [SalesTest](examples/E05-spring-data-jpa-and-hibernate/src/test/java/handbook/sales/SalesTest.java). All seven files exist. Reuse them.
-- **Next exact edit** · Continue section 5 after its final paragraph with the existing build, properties, Sale, SaleLine, Summary and Sales listings. Use SalesTest for the worked solutions. Finish sections 6–13 with references, the future LTS marker and verification. Reconcile every E05 topic, compare all seven files and run the final full suite. Update E04 navigation, README and this tracker only when E05 is complete. E06 has no draft.
-- **Environment** · Maven 3.9.9 ran with Temurin 25.0.5.1+2 selected for the process. The default Maven JVM was 21. Check the JDK again after restart. The test URL uses Testcontainers and PostgreSQL 17-bookworm. Confirm isolated Docker resources and no external datasource override before any run. Test setup recreates tables and truncates data.
-- **Evidence** · `mvn -f examples/E05-spring-data-jpa-and-hibernate/pom.xml clean verify` passed 9 tests with zero failures, errors or skips on PostgreSQL 17.10. Boot 3.5.16, Spring Data JPA 3.5.13, Hibernate ORM 6.6.53.Final, pgJDBC 42.7.11 and Testcontainers 1.21.4. Checks covered identity and dirty checking, detached merge, rollback after flush, orphan and cascade deletion, detached lazy access, three read plans, stale writes, a NOWAIT lock conflict and inserts.
-- **Measurements** · Lazy reads, fetch join and DTO projection prepared 4, 1 and 1 statements for line counts 2, 1 and 0. The projection loaded zero entities. The conflicting lock produced SQLSTATE `55P03`. A subsequent focused `SalesTest#chunkedInsert` run with `-Dlogging.level.org.hibernate.orm.jdbc.batch=TRACE` verified 35 inserts in three JDBC batches of 16, 16 and 3. The focused report replaces the earlier suite report locally. These are test observations, not throughput estimates.
-- **Sources checked for the unfinished references** · [JPA 3.1](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1), [Hibernate 6.6](https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html), [persisting entities](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html), [locking](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/locking.html), [projections](https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html), [query methods](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html), [PostgreSQL locking](https://www.postgresql.org/docs/17/explicit-locking.html) and [Testcontainers JDBC](https://java.testcontainers.org/modules/databases/jdbc/).
+**E05 · COMPLETED AND VALIDATED** · All seven lab files preserved. Maven clean verify passed 9/9 on PostgreSQL 17.10. The read plans used 4, 1 and 1 prepared statements. [Verification](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md#13-navigation-and-verification). Confirm publication via git status and compare HEAD with origin/main before resuming. First incomplete is **E06 — Spring transaction management**. Continue from the first incomplete row under the active Goal.
 
 ## Audit baseline
 
@@ -85,7 +77,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 
 ## Volume E — Spring Framework and Spring Boot
 
-**4 of 11 chapters generated · 0 of 11 read**
+**5 of 11 chapters generated · 0 of 11 read**
 
 | ID | Chapter | Priority | Generated | Read | Status |
 |---|---|:---:|:---:|:---:|---|
@@ -93,7 +85,7 @@ At preparation, 31 chapters were COMPLETED AND VALIDATED, 0 COMPLETED BUT NOT VA
 | E02 | [Spring Boot internals](chapters/E-spring-framework-and-boot/E02-spring-boot-internals.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | E03 | [AOP and proxies](chapters/E-spring-framework-and-boot/E03-aop-and-proxies.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | E04 | [Spring MVC and REST APIs](chapters/E-spring-framework-and-boot/E04-spring-mvc-and-rest-apis.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
-| E05 | [Spring Data JPA and Hibernate](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md) | P0 | No | No | IN PROGRESS |
+| E05 | [Spring Data JPA and Hibernate](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md) | P0 | Yes | No | COMPLETED AND VALIDATED |
 | E06 | Spring transaction management | P0 | No | No | NOT STARTED |
 | E07 | Spring Security | P0 | No | No | NOT STARTED |
 | E08 | Scheduling, asynchronous and reactive Spring | P1 | No | No | NOT STARTED |

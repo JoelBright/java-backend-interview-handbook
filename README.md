@@ -50,6 +50,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 - E03 · [AOP and proxies](chapters/E-spring-framework-and-boot/E03-aop-and-proxies.md) · [Maven lab](examples/E03-aop-and-proxies/)
 - E04 · [Spring MVC and REST APIs](chapters/E-spring-framework-and-boot/E04-spring-mvc-and-rest-apis.md) · [Maven lab](examples/E04-spring-mvc-and-rest-apis/)
 
+- E05 · [Spring Data JPA and Hibernate](chapters/E-spring-framework-and-boot/E05-spring-data-jpa-and-hibernate.md) · [Runnable lab](examples/E05-spring-data-jpa-and-hibernate/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

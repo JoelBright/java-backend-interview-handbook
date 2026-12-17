@@ -772,6 +772,6 @@ class OrderHttpTest {
 
 [Previous · E03 — AOP and proxies](E03-aop-and-proxies.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**E04 generated.** Next is **E05 — Spring Data JPA and Hibernate** (P0). Use `NEXT` to generate E05 or `READ AND NEXT` to confirm E04 as read and generate E05.
+**E04 generated.** Next is [E05 — Spring Data JPA and Hibernate](E05-spring-data-jpa-and-hibernate.md) (P0).
 
 **Verification.** Maven 3.9.9 built and packaged the application on Temurin 25.0.5.1+2 without preview features. All 17 HTTP cases passed against embedded Tomcat on a random loopback port. The manual launch sequence is provided for exploration. The database query, security, conditional updates and distributed retry designs are illustrative. No external service, database or performance test was used.
