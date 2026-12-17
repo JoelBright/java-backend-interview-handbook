@@ -80,6 +80,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - G01 · [Architecture evolution and service boundaries](chapters/G-microservices/G01-architecture-evolution-and-service-boundaries.md) · [Runnable lab](examples/G01-architecture-evolution-and-service-boundaries/)
 
+- G02 · [Service communication and API design](chapters/G-microservices/G02-service-communication-and-api-design.md) · [Runnable lab](examples/G02-service-communication-and-api-design/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.

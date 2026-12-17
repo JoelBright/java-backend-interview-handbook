@@ -409,6 +409,6 @@ The example creates a fresh owner object to represent the old implementation wit
 
 [Previous · F05 — Caching and NoSQL choices](../F-databases/F05-caching-and-nosql-choices.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**G01 generated.** Next is **G02 — Service communication and API design** (P0). Manual continuation uses `NEXT`.
+**G01 generated.** Next is [G02 — Service communication and API design](G02-service-communication-and-api-design.md) (P0).
 
 **Verification.** Temurin 25.0.5.1+2 compiled ReservationCutover with release 25, strict lint and warnings treated as errors. The assertion-enabled run verified ownership changes, rejected stale routes, receipt replay, conflicting requests and reverse migration. Distributed deployment, persistence and production capacity remain design examples.
