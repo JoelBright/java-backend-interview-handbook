@@ -329,6 +329,6 @@ Build the application and define the health check. Bring up a unique Compose pro
 
 [Previous · G13 — Advanced distributed architecture patterns](../G-microservices/G13-advanced-distributed-architecture-patterns.md) · [Progress](../../PROGRESS.md) · [Handbook](../../README.md)
 
-**H01 generated.** Next is **H02 — Kubernetes fundamentals and troubleshooting** (P0). Manual continuation uses `NEXT`.
+**H01 generated.** Next is [H02 — Kubernetes fundamentals and troubleshooting](H02-kubernetes-fundamentals-and-troubleshooting.md) (P0).
 
 **Verification.** Docker Desktop Linux engine and Docker Compose 5.3.0 validated the configuration and built both stages with Java 25. The smoke run confirmed UID 10001, a 256 MiB container memory limit, a bounded heap, a read-only root, an unpublished port, readiness and the SIGTERM shutdown marker. The project container, network and generated image were removed. This checks idle termination and local packaging. Requests in progress, external ingress and overload performance are separate integration cases.

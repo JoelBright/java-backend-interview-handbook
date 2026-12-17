@@ -108,6 +108,8 @@ Self-study material for senior Java developers, technical leads and architects. 
 
 - H01 · [Docker for Java services](chapters/H-cloud-operations/H01-docker-for-java-services.md) · [Runnable lab](examples/H01-docker-for-java-services/)
 
+- H02 · [Kubernetes fundamentals and troubleshooting](chapters/H-cloud-operations/H02-kubernetes-fundamentals-and-troubleshooting.md) · [Runnable lab](examples/H02-kubernetes-fundamentals-and-troubleshooting/)
+
 ## Reading and running examples
 
 Java 25 LTS is the current baseline. A01–A07 preserve earlier Java examples and link to their [Java 25 addenda](PROGRESS.md#java-25-lts-updates). Chapters from A08 onward use Java 25 directly.
