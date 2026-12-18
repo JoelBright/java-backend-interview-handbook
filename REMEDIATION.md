@@ -31,3 +31,15 @@ All seven remaining [scenarios](AUDIT_BACKLOG.md) are DEFERRED ENHANCEMENT. G07 
 ### G07 · Reuse hazard · FIXED AND VALIDATED
 
 `Commit only processed G07 retry offsets` corrects OrderLogTest.java and the chapter walkthrough and listing. OrderLog.collect returns whole polls. The original single-record fixture masked the error. With three pending records, groupProgressAndIndependentReplay expected offset 3 and saw 4 because commitSync() advanced all positions. Commit only the first completed A offset plus one. Java 25 clean verify passed 1/1 with both committed positions checked, two pending records recovered and six replayed independently. One disposable broker, stable ownership, sequential processing.
+
+### A03 · Strict-build warning · FIXED AND VALIDATED
+
+`Exercise both A03 resources under strict lint` updates the embedded ResourceDemo.java in section 5.2. Unused handles produced four [try] warnings and failed javac --release 25 -Xlint:all -Werror. Both bodies now check open state. The successful body also checks the suppressed message. The same strict command passed and java -ea printed body, close B, close A in order. All seven chapter programs passed. ResourceDemo also compiled for release 8 without native Java 8 execution.
+
+## Other observations
+
+No additional confirmed implementation failures appear in the audit. I04 InventoryTest's supplemental release versus fulfillment race passed independently. Retaining a permanent race case is a DEFERRED ENHANCEMENT. F05 search.py recovered unchanged after startup and PUT timeouts. Configurable waits and phase diagnostics are a DEFERRED ENHANCEMENT. Inspect the index before replaying an uncertain write. B07 CheckoutStall event counts are observations only. The audit preserves the original evidence for these cases.
+
+## Final regression · IN PROGRESS
+
+Run the clean Maven projects and standalone programs, check the report totals, listings, syllabus, links, reading state and remote hashes.

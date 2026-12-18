@@ -231,6 +231,10 @@ Expected output: `identity, Unicode and parsing checks passed`. This demonstrate
 
 ### 5.2 ResourceDemo.java — runnable, Java 8-compatible
 
+Both bodies check that the two resources are open before cleanup begins. Each close marks its resource closed before reporting a simulated failure. This exercises both handles without suppressing lint diagnostics. With a failing body, both close failures are suppressed. With a successful body, B's failure becomes primary and A's is suppressed.
+
+**Strict verification.** Extract this block and run `javac --release 25 -Xlint:all -Werror ResourceDemo.java` followed by `java -ea ResourceDemo`. The remediation run eliminated four unused-resource warnings and preserved the printed exception order.
+
 ```java
 import java.io.IOException;
 import java.util.ArrayList;
@@ -239,6 +243,7 @@ import java.util.List;
 
 public class ResourceDemo {
     static class Resource implements AutoCloseable {
+        boolean closed;
         final String name;
         final List<String> events;
         Resource(String name, List<String> events) {
@@ -246,6 +251,7 @@ public class ResourceDemo {
             events.add("open " + name);
         }
         public void close() throws IOException {
+            closed = true;
             events.add("close " + name);
             throw new IOException("close " + name);
         }
@@ -255,6 +261,7 @@ public class ResourceDemo {
         List<String> events = new ArrayList<>();
         try (Resource a = new Resource("A", events);
              Resource b = new Resource("B", events)) {
+            check(!a.closed && !b.closed);
             throw new IOException("body");
         } catch (IOException e) {
             check(e.getMessage().equals("body"));
@@ -268,10 +275,12 @@ public class ResourceDemo {
         check(events.equals(Arrays.asList("open A", "open B", "close B", "close A")));
         try (Resource a = new Resource("A", events);
              Resource b = new Resource("B", events)) {
+            check(!a.closed && !b.closed);
             // Successful body, failing close.
         } catch (IOException e) {
             check(e.getMessage().equals("close B"));
             check(e.getSuppressed().length == 1);
+            check(e.getSuppressed()[0].getMessage().equals("close A"));
         }
     }
 }
