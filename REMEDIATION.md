@@ -23,3 +23,7 @@ All seven remaining [scenarios](AUDIT_BACKLOG.md) are DEFERRED ENHANCEMENT. G07 
 ### G01 · Snapshot boundary · FIXED AND VALIDATED
 
 `Validate G01 snapshot history` changes ReservationCutover.java and the worked cutover proof and listing. The negative receipt probe in main failed with missing IllegalArgumentException because a signed sum allowed inflated stock. Reuse Command validation, bound inventory and reconstruct the strictly decreasing acceptance chain with reachable rejections. Strict compilation and assertions passed malformed cases, maximum capacity, original replay and reverse transfer. A feasible history cannot authenticate the source or detect an equally sized identity substitution.
+
+### H02 · Offline validation boundary · FIXED AND VALIDATED
+
+`Check H02 scaling inputs` updates verify.py and the chapter listing, CPU syntax and verification. Presence-only CPU and name-only target checks missed zero and StatefulSet. New test_cpu_quantity and test_scale_target_identity exposed 11 failing subcases before correction. Compare the full Deployment reference and check positive millicores against the limit. All five tests passed including offline rendering of five objects. The fixture supports a documented quantity subset. Live admission and scaling remain untested.

@@ -90,7 +90,7 @@ python examples/H02-kubernetes-fundamentals-and-troubleshooting/verify.py
 kubectl kustomize examples/H02-kubernetes-fundamentals-and-troubleshooting
 ```
 
-The JSON list is a Kubernetes manifest written in JSON to keep the test fixture dependency-free. Kustomize renders the resources and assigns the test namespace without cluster calls. The Python tests check relationships and deliberately break a selector and CPU request. The render does not perform API server admission, schema enforcement or controller execution. To deploy an adapted version, load the H01 image into an explicitly isolated local cluster, create the named namespace, choose a valid ingress class if needed, and install a metrics provider for HPA. Those actions are outside this offline test.
+The JSON list is a Kubernetes manifest written in JSON to keep the test fixture dependency-free. Kustomize renders the resources and assigns the test namespace without cluster calls. The Python tests check relationships and mutate selectors, CPU quantities and the HPA target. Match apps/v1, Deployment and name together. A present zero request leaves utilization undefined. Require a positive request no larger than the configured limit. This fixture accepts whole millicore strings or decimal cores with up to three fractional digits, a subset of [Kubernetes CPU syntax](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). The render does not perform API server admission, schema enforcement or controller execution. To deploy an adapted version, load the H01 image into an explicitly isolated local cluster, create the named namespace, choose a valid ingress class if needed, and install a metrics provider for HPA. Those actions are outside this offline test.
 
 #### [stack.json](../../examples/H02-kubernetes-fundamentals-and-troubleshooting/stack.json)
 
@@ -304,10 +304,20 @@ resources:
 ```py
 """Check source contracts and render Kubernetes objects offline."""
 from copy import deepcopy
+from decimal import Decimal
 import json
+import re
 from pathlib import Path
 import subprocess
 import unittest
+
+
+def millicores(value):
+    if isinstance(value, str) and re.fullmatch(r"[0-9]+m", value):
+        return Decimal(value[:-1])
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]{1,3})?", str(value)):
+        return Decimal(str(value)) * 1000
+    raise ValueError("CPU utilization requires cores or whole millicores")
 
 
 def validate(stack):
@@ -335,10 +345,14 @@ def validate(stack):
         if check["httpGet"]["port"] not in names or check["httpGet"]["path"] != "/ready":
             raise ValueError("unmatched health contract")
     hpa = items["HorizontalPodAutoscaler"]["spec"]
-    if hpa["scaleTargetRef"]["name"] != items["Deployment"]["metadata"]["name"]:
+    target = {"apiVersion": "apps/v1", "kind": "Deployment",
+              "name": items["Deployment"]["metadata"]["name"]}
+    if items["Deployment"]["apiVersion"] != "apps/v1" or hpa.get("scaleTargetRef") != target:
         raise ValueError("wrong scale target")
-    if "cpu" not in container["resources"]["requests"]:
-        raise ValueError("CPU utilization needs a request")
+    resources = container["resources"]
+    request = millicores(resources.get("requests", {}).get("cpu"))
+    if not 0 < request <= millicores(resources["limits"]["cpu"]):
+        raise ValueError("CPU utilization needs a positive request within the limit")
     ingress = items["Ingress"]["spec"]["rules"][0]["http"]["paths"][0]["backend"]["service"]
     if (ingress["name"], ingress["port"]["name"]) != (service["metadata"]["name"], service_port["name"]):
         raise ValueError("Ingress backend disagrees with Service")
@@ -359,6 +373,28 @@ class Contracts(unittest.TestCase):
         next(i for i in broken["items"] if i["kind"] == "Service")["spec"]["selector"] = {"app": "typo"}
         with self.assertRaisesRegex(ValueError, "selectors"):
             validate(broken)
+
+    def test_cpu_quantity(self):
+        for value in ("0", "0m", "-1m", "0.0001", "nan", "501m", "1", None, True, "1m", "0.5"):
+            with self.subTest(value=value):
+                items = {i["kind"]: i for i in deepcopy(self.stack)["items"]}
+                pod = items["Deployment"]["spec"]["template"]["spec"]
+                pod["containers"][0]["resources"]["requests"]["cpu"] = value
+                stack = {"items": list(items.values())}
+                if value in ("1m", "0.5"):
+                    validate(stack)
+                else:
+                    with self.assertRaisesRegex(ValueError, "CPU"):
+                        validate(stack)
+
+    def test_scale_target_identity(self):
+        for field, value in (("kind", "StatefulSet"), ("apiVersion", "apps/v2"), ("name", "other")):
+            with self.subTest(field=field):
+                stack = deepcopy(self.stack)
+                hpa = next(i for i in stack["items"] if i["kind"] == "HorizontalPodAutoscaler")
+                hpa["spec"]["scaleTargetRef"][field] = value
+                with self.assertRaisesRegex(ValueError, "scale target"):
+                    validate(stack)
 
     def test_cpu_request_required(self):
         broken = deepcopy(self.stack)
@@ -472,4 +508,6 @@ Fix the cause and watch fresh rollout conditions and normalized restart count. R
 
 **H02 generated.** Next is [H03 — AWS microservice architecture](H03-aws-microservice-architecture.md) (P1).
 
-**Verification.** Python ran three passing tests and kubectl 1.36.1 rendered five resources offline with the intended namespace. Both deliberate negative tests passed. The H01 container was exercised separately. API server admission, scheduling, controller behavior and ingress or autoscaling are design material here.
+**Remediation verification.** All five tests passed, including the 1m and 0.5 core boundaries, invalid requests and independent changes to target kind, API version and name.
+
+**Original verification.** Python ran three passing tests and kubectl 1.36.1 rendered five resources offline with the intended namespace. Both deliberate negative tests passed. The H01 container was exercised separately. API server admission, scheduling, controller behavior and ingress or autoscaling are design material here.
