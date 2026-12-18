@@ -157,10 +157,39 @@ public final class ReservationCutover {
     record Snapshot(int initial, int remaining, Map<String, Receipt> receipts) {
         Snapshot {
             receipts = Map.copyOf(receipts);
-            long reserved = receipts.values().stream().filter(Receipt::accepted)
-                    .mapToLong(Receipt::requested).sum();
-            if (initial < 0 || remaining < 0 || reserved + remaining != initial) {
+            if (remaining < 0 || remaining > initial) {
                 throw new IllegalArgumentException("inventory mismatch");
+            }
+            var accepted = new HashMap<Integer, Integer>();
+            for (var entry : receipts.entrySet()) {
+                Receipt r = entry.getValue();
+                new Command(entry.getKey(), r.requested());
+                int after = r.remainingAtDecision();
+                if (after < remaining || after > initial) {
+                    throw new IllegalArgumentException("impossible balance");
+                }
+                if (r.accepted() && accepted.put(after, r.requested()) != null) {
+                    throw new IllegalArgumentException("duplicate balance");
+                }
+            }
+            // Positive reservations strictly decrease stock. Walk the chain backwards.
+            int balance = remaining;
+            int visited = 0;
+            while (balance < initial) {
+                Integer amount = accepted.get(balance);
+                if (amount == null || amount > initial - balance) {
+                    throw new IllegalArgumentException("broken reservation history");
+                }
+                balance += amount;
+                visited++;
+            }
+            if (visited != accepted.size()) throw new IllegalArgumentException("orphan receipt");
+            for (Receipt r : receipts.values()) {
+                int after = r.remainingAtDecision();
+                if (!r.accepted() && (r.requested() <= after
+                        || (after != initial && !accepted.containsKey(after)))) {
+                    throw new IllegalArgumentException("impossible rejection");
+                }
             }
         }
     }
@@ -235,6 +264,21 @@ public final class ReservationCutover {
         assert state.receipts().size() == 2;
         expect(IllegalStateException.class, () -> cached.submit(new Command("late", 1)));
         expect(IllegalArgumentException.class, () -> new Snapshot(5, 2, Map.of()));
+
+        expect(IllegalArgumentException.class, () -> new Snapshot(1, 2,
+                Map.of("x", new Receipt(-1, true, 2))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(1, 1,
+                Map.of("x", new Receipt(0, false, 1))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(1, 0,
+                Map.of(" ", new Receipt(1, true, 0))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(2, 0,
+                Map.of("x", new Receipt(1, true, 0), "y", new Receipt(1, true, 0))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(2, 0,
+                Map.of("x", new Receipt(2, true, 0), "y", new Receipt(2, false, 1))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(2, 2,
+                Map.of("x", new Receipt(2, false, 2))));
+        new Snapshot(Integer.MAX_VALUE, 0,
+                Map.of("max", new Receipt(Integer.MAX_VALUE, true, 0)));
 
         var replacement = new Owner(2, state);
         var current = new Route(2, replacement);
@@ -366,7 +410,9 @@ An API composed of readAvailability and setAvailability leaves room for interven
 
 **Solution.** Freeze owner 1 under the same monitor used for reservations. Copy the remaining count and immutable decision history. Check that the sum of accepted quantities plus remaining equals initial capacity. A deliberately inconsistent snapshot with only two remaining and no accepted receipts fails validation. Activate the new owner at epoch 2. The old target rejects late writes and the new target rejects epoch 1.
 
-Copying n receipts costs O(n) time and O(n) additional space. The sample pauses admissions for the copy. An online large-scale migration can copy most data early, then close the delta while fenced. The arithmetic invariant alone cannot detect swapping two equally sized reservations. Reconcile IDs and payloads too.
+An aggregate alone allowed a receipt for −1 to offset two remaining seats against initial stock of one. Validate each key and positive request like a live command. With no replenishment, every acceptance reaches a unique smaller balance. Starting at the final count, add back one accepted request per step, checking available headroom before addition. Reach initial stock and consume every acceptance. A rejection must name a visited balance below its request. This proves a feasible ordering even though a map has no event order.
+
+Copying and validating n receipts costs expected O(n) time and O(n) additional space. The sample pauses admissions for the copy. An online large-scale migration can copy most data early, then close the delta while fenced. The arithmetic invariant alone cannot detect swapping two equally sized reservations. Reconcile IDs and payloads too.
 
 ### Problem 3 — Preserve retry behavior after a lost response
 
@@ -411,4 +457,4 @@ The example creates a fresh owner object to represent the old implementation wit
 
 **G01 generated.** Next is [G02 — Service communication and API design](G02-service-communication-and-api-design.md) (P0).
 
-**Verification.** Temurin 25.0.5.1+2 compiled ReservationCutover with release 25, strict lint and warnings treated as errors. The assertion-enabled run verified ownership changes, rejected stale routes, receipt replay, conflicting requests and reverse migration. Distributed deployment, persistence and production capacity remain design examples.
+**Verification.** The remediation run rejected inflated stock, zero amounts, blank keys, duplicate balances and impossible rejections, and accepted a full Integer.MAX_VALUE allocation. Temurin 25.0.5.1+2 compiled ReservationCutover with release 25, strict lint and warnings treated as errors. The assertion-enabled run verified ownership changes, rejected stale routes, receipt replay, conflicting requests and reverse migration. Distributed deployment, persistence and production capacity remain design examples.

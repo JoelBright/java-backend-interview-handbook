@@ -14,10 +14,39 @@ public final class ReservationCutover {
     record Snapshot(int initial, int remaining, Map<String, Receipt> receipts) {
         Snapshot {
             receipts = Map.copyOf(receipts);
-            long reserved = receipts.values().stream().filter(Receipt::accepted)
-                    .mapToLong(Receipt::requested).sum();
-            if (initial < 0 || remaining < 0 || reserved + remaining != initial) {
+            if (remaining < 0 || remaining > initial) {
                 throw new IllegalArgumentException("inventory mismatch");
+            }
+            var accepted = new HashMap<Integer, Integer>();
+            for (var entry : receipts.entrySet()) {
+                Receipt r = entry.getValue();
+                new Command(entry.getKey(), r.requested());
+                int after = r.remainingAtDecision();
+                if (after < remaining || after > initial) {
+                    throw new IllegalArgumentException("impossible balance");
+                }
+                if (r.accepted() && accepted.put(after, r.requested()) != null) {
+                    throw new IllegalArgumentException("duplicate balance");
+                }
+            }
+            // Positive reservations strictly decrease stock. Walk the chain backwards.
+            int balance = remaining;
+            int visited = 0;
+            while (balance < initial) {
+                Integer amount = accepted.get(balance);
+                if (amount == null || amount > initial - balance) {
+                    throw new IllegalArgumentException("broken reservation history");
+                }
+                balance += amount;
+                visited++;
+            }
+            if (visited != accepted.size()) throw new IllegalArgumentException("orphan receipt");
+            for (Receipt r : receipts.values()) {
+                int after = r.remainingAtDecision();
+                if (!r.accepted() && (r.requested() <= after
+                        || (after != initial && !accepted.containsKey(after)))) {
+                    throw new IllegalArgumentException("impossible rejection");
+                }
             }
         }
     }
@@ -92,6 +121,21 @@ public final class ReservationCutover {
         assert state.receipts().size() == 2;
         expect(IllegalStateException.class, () -> cached.submit(new Command("late", 1)));
         expect(IllegalArgumentException.class, () -> new Snapshot(5, 2, Map.of()));
+
+        expect(IllegalArgumentException.class, () -> new Snapshot(1, 2,
+                Map.of("x", new Receipt(-1, true, 2))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(1, 1,
+                Map.of("x", new Receipt(0, false, 1))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(1, 0,
+                Map.of(" ", new Receipt(1, true, 0))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(2, 0,
+                Map.of("x", new Receipt(1, true, 0), "y", new Receipt(1, true, 0))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(2, 0,
+                Map.of("x", new Receipt(2, true, 0), "y", new Receipt(2, false, 1))));
+        expect(IllegalArgumentException.class, () -> new Snapshot(2, 2,
+                Map.of("x", new Receipt(2, false, 2))));
+        new Snapshot(Integer.MAX_VALUE, 0,
+                Map.of("max", new Receipt(Integer.MAX_VALUE, true, 0)));
 
         var replacement = new Owner(2, state);
         var current = new Route(2, replacement);

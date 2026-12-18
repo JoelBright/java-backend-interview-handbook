@@ -19,3 +19,7 @@ All seven remaining [scenarios](AUDIT_BACKLOG.md) are DEFERRED ENHANCEMENT. G07 
 ### I05 · Time-of-decision limitation · FIXED AND VALIDATED
 
 `Fix I05 eligibility after lock waits` updates Booking.java, BookingTest.java and both chapter listings. A caller timestamp remained eligible across a row lock. After a cleanup-service startup timeout and an inconclusive activity snapshot, lockWaitCrossesExpiry used live ungranted locks and observed true instead of false. Confirmation and expiry now sample database time under the row lock in one transaction. Only boundary tests inject fixed clocks. Java 25 clean verify passed 3/3 on disposable PostgreSQL 17 including refusal after waiting, expiry, reclaim, stale retry and replacement confirmation. The cutoff is decision time. Provider compensation and uncertain commit reconciliation remain external.
+
+### G01 · Snapshot boundary · FIXED AND VALIDATED
+
+`Validate G01 snapshot history` changes ReservationCutover.java and the worked cutover proof and listing. The negative receipt probe in main failed with missing IllegalArgumentException because a signed sum allowed inflated stock. Reuse Command validation, bound inventory and reconstruct the strictly decreasing acceptance chain with reachable rejections. Strict compilation and assertions passed malformed cases, maximum capacity, original replay and reverse transfer. A feasible history cannot authenticate the source or detect an equally sized identity substitution.
