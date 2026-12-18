@@ -50,14 +50,34 @@ class OrderLogTest {
                         next.stream().map(ConsumerRecord::value).toList());
                     // Close before commit to simulate lost progress.
                 }
+                var delivered = send(p, "A", "v1:delivered");
+                var paid = p.send(new ProducerRecord<>(OrderLog.TOPIC, other, "B", "v1:paid"))
+                    .get(25, TimeUnit.SECONDS);
+                var otherTp = new TopicPartition(OrderLog.TOPIC, other);
                 try (var retried = log.reader("shipping")) {
-                    assertEquals("v1:sent", OrderLog.collect(retried, 1).getFirst().value());
-                    retried.commitSync();
+                    var pending = OrderLog.collect(retried, 3);
+                    assertEquals(3, pending.size());
+                    var sent = pending.stream().filter(r -> r.partition() == tp.partition())
+                        .findFirst().orElseThrow();
+                    assertEquals("v1:sent", sent.value());
+                    // Only the first delivered record of this partition completed.
+                    retried.commitSync(Map.of(tp, new OffsetAndMetadata(sent.offset() + 1)));
+                    var positions = retried.committed(Set.of(tp, otherTp));
+                    assertEquals(delivered.offset(), positions.get(tp).offset());
+                    assertEquals(paid.offset(), positions.get(otherTp).offset());
+                }
+                try (var resumed = log.reader("shipping")) {
+                    var remaining = OrderLog.collect(resumed, 2);
+                    assertEquals(2, remaining.size());
+                    assertTrue(remaining.stream().anyMatch(r ->
+                        r.key().equals("A") && r.value().equals("v1:delivered")));
+                    assertTrue(remaining.stream().anyMatch(r ->
+                        r.key().equals("B") && r.value().equals("v1:paid")));
                 }
                 try (var audit = log.reader("audit")) {
-                    var all = OrderLog.collect(audit, 4);
-                    assertEquals(4, all.size());
-                    assertEquals(List.of("v1:created", "v1:paid", "v1:sent"), all.stream()
+                    var all = OrderLog.collect(audit, 6);
+                    assertEquals(6, all.size());
+                    assertEquals(List.of("v1:created", "v1:paid", "v1:sent", "v1:delivered"), all.stream()
                         .filter(r -> r.key().equals("A")).map(ConsumerRecord::value).toList());
                     assertThrows(IllegalArgumentException.class, () -> OrderLog.collect(audit, 0));
                 }

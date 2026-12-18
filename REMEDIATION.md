@@ -27,3 +27,7 @@ All seven remaining [scenarios](AUDIT_BACKLOG.md) are DEFERRED ENHANCEMENT. G07 
 ### H02 · Offline validation boundary · FIXED AND VALIDATED
 
 `Check H02 scaling inputs` updates verify.py and the chapter listing, CPU syntax and verification. Presence-only CPU and name-only target checks missed zero and StatefulSet. New test_cpu_quantity and test_scale_target_identity exposed 11 failing subcases before correction. Compare the full Deployment reference and check positive millicores against the limit. All five tests passed including offline rendering of five objects. The fixture supports a documented quantity subset. Live admission and scaling remain untested.
+
+### G07 · Reuse hazard · FIXED AND VALIDATED
+
+`Commit only processed G07 retry offsets` corrects OrderLogTest.java and the chapter walkthrough and listing. OrderLog.collect returns whole polls. The original single-record fixture masked the error. With three pending records, groupProgressAndIndependentReplay expected offset 3 and saw 4 because commitSync() advanced all positions. Commit only the first completed A offset plus one. Java 25 clean verify passed 1/1 with both committed positions checked, two pending records recovered and six replayed independently. One disposable broker, stable ownership, sequential processing.

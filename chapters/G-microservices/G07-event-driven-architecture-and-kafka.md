@@ -281,7 +281,7 @@ Register the proposed schema under a mode appropriate to simultaneous deployment
 
 ### 4. Reproduce partition, group and restart behavior
 
-Append created and paid under key A. Explicitly route B to the other partition to make both testable. Shipping reads three records and verifies the order of A. After committing, append sent. Restart shipping, read sent and close before committing. A restart should see sent again. Audit uses a new group and receives all four retained records, with A in producer order. Invalid collection limits fail immediately. The fixture accumulates O(n) results. A production listener should process bounded batches.
+Append created and paid under key A. Explicitly route B to the other partition to make both testable. Shipping reads three records and verifies the order of A. After committing, append sent. Restart shipping, read sent and close before committing. Now append delivered for A and paid for B. The retry collects all three pending records. Only the first A record (sent) completes. The minimum passed to collect is a lower bound because each poll can return more. A no-argument commit here would checkpoint both poll positions. Commit only A's processed prefix at sent.offset() + 1, leaving B unchanged. The initial full-batch commit is safe because every record was checked. Close and reopen before continuing so unchecked records return from the committed offsets. A long-lived consumer must retain pending work or seek back before polling ahead. This requires stable ownership and ordered processing per partition. Audit uses a new group and receives all six retained records, with A in producer order. Invalid collection limits fail immediately. The fixture accumulates O(n) results. A production listener should process bounded batches.
 
 #### [src/test/java/handbook/events/OrderLogTest.java](../../examples/G07-event-driven-architecture-and-kafka/src/test/java/handbook/events/OrderLogTest.java)
 
@@ -338,14 +338,34 @@ class OrderLogTest {
                         next.stream().map(ConsumerRecord::value).toList());
                     // Close before commit to simulate lost progress.
                 }
+                var delivered = send(p, "A", "v1:delivered");
+                var paid = p.send(new ProducerRecord<>(OrderLog.TOPIC, other, "B", "v1:paid"))
+                    .get(25, TimeUnit.SECONDS);
+                var otherTp = new TopicPartition(OrderLog.TOPIC, other);
                 try (var retried = log.reader("shipping")) {
-                    assertEquals("v1:sent", OrderLog.collect(retried, 1).getFirst().value());
-                    retried.commitSync();
+                    var pending = OrderLog.collect(retried, 3);
+                    assertEquals(3, pending.size());
+                    var sent = pending.stream().filter(r -> r.partition() == tp.partition())
+                        .findFirst().orElseThrow();
+                    assertEquals("v1:sent", sent.value());
+                    // Only the first delivered record of this partition completed.
+                    retried.commitSync(Map.of(tp, new OffsetAndMetadata(sent.offset() + 1)));
+                    var positions = retried.committed(Set.of(tp, otherTp));
+                    assertEquals(delivered.offset(), positions.get(tp).offset());
+                    assertEquals(paid.offset(), positions.get(otherTp).offset());
+                }
+                try (var resumed = log.reader("shipping")) {
+                    var remaining = OrderLog.collect(resumed, 2);
+                    assertEquals(2, remaining.size());
+                    assertTrue(remaining.stream().anyMatch(r ->
+                        r.key().equals("A") && r.value().equals("v1:delivered")));
+                    assertTrue(remaining.stream().anyMatch(r ->
+                        r.key().equals("B") && r.value().equals("v1:paid")));
                 }
                 try (var audit = log.reader("audit")) {
-                    var all = OrderLog.collect(audit, 4);
-                    assertEquals(4, all.size());
-                    assertEquals(List.of("v1:created", "v1:paid", "v1:sent"), all.stream()
+                    var all = OrderLog.collect(audit, 6);
+                    assertEquals(6, all.size());
+                    assertEquals(List.of("v1:created", "v1:paid", "v1:sent", "v1:delivered"), all.stream()
                         .filter(r -> r.key().equals("A")).map(ConsumerRecord::value).toList());
                     assertThrows(IllegalArgumentException.class, () -> OrderLog.collect(audit, 0));
                 }
@@ -382,4 +402,6 @@ class OrderLogTest {
 
 **G07 generated.** Next is [G08 — Reliable message processing](G08-reliable-message-processing.md) (P0).
 
-**Verification.** Maven 3.9.9 clean verify on Temurin Java 25.0.5.1 passed the single multi-stage integration test with zero failures, errors or skips. Kafka client 3.9.2 and Testcontainers 1.21.4 used a disposable cp-kafka:7.6.1 broker. Transient coordinator discovery recovered during startup. The test covered keyed partition ordering, a second partition, offset commit and restart, uncommitted replay and an independent group. Multi-broker failover, schema registry and concurrent group reassignment are design discussions.
+**Remediation verification.** One expanded test passed with zero skips. After processing sent, shipping resumed with A delivered and B paid. Independent replay saw six records.
+
+**Original verification.** Maven 3.9.9 clean verify on Temurin Java 25.0.5.1 passed the single multi-stage integration test with zero failures, errors or skips. Kafka client 3.9.2 and Testcontainers 1.21.4 used a disposable cp-kafka:7.6.1 broker. Transient coordinator discovery recovered during startup. The test covered keyed partition ordering, a second partition, offset commit and restart, uncommitted replay and an independent group. Multi-broker failover, schema registry and concurrent group reassignment are design discussions.
