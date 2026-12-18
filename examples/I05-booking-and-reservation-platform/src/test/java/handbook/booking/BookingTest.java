@@ -46,21 +46,70 @@ class BookingTest {
         }
     }
 
+    @Test void lockWaitCrossesExpiry() throws Exception {
+        String url = "jdbc:tc:postgresql:17-bookworm:///range-wait";
+        try (var holder = DriverManager.getConnection(url);
+             var s = holder.createStatement()) {
+            schema(holder);
+            var booking = new Booking(url);
+            OffsetDateTime arrival;
+            try (var rows = s.executeQuery("select clock_timestamp()")) {
+                assertTrue(rows.next());
+                arrival = rows.getObject(1, OffsetDateTime.class);
+            }
+            var deadline = arrival.plusSeconds(3);
+            assertTrue(booking.hold("A","room1",start,end,deadline));
+            holder.setAutoCommit(false);
+            s.execute("select id from booking where id='A' for update");
+            try (var pool = Executors.newSingleThreadExecutor()) {
+                var pending = pool.submit(() -> booking.confirm("A"));
+                try {
+                    boolean blocked = false;
+                    long limit = System.nanoTime() + TimeUnit.SECONDS.toNanos(8);
+                    while (true) {
+                        assertTrue(System.nanoTime() < limit, "deadline observation timed out");
+                        try (var rows = s.executeQuery("""
+                            select clock_timestamp() >= expires, exists (
+                              select from pg_locks a
+                              where not a.granted and pg_backend_pid() = any(pg_blocking_pids(a.pid))
+                            ) from booking where id='A'
+                            """)) {
+                            assertTrue(rows.next());
+                            if (rows.getBoolean(1)) break;
+                            blocked |= rows.getBoolean(2);
+                        }
+                        Thread.sleep(25);
+                    }
+                    assertTrue(blocked, "confirmation must wait before expiry");
+                } finally {
+                    holder.rollback();
+                }
+                assertFalse(pending.get(5, TimeUnit.SECONDS));
+            }
+            assertTrue(booking.expire("A"));
+            assertTrue(booking.hold("B","room1",start,end,deadline.plusHours(1)));
+            assertFalse(booking.confirm("A"));
+            assertTrue(booking.confirm("B"));
+        }
+    }
+
     @Test void exactExpiryAndConfirmedHoldRules() throws Exception {
         String url = "jdbc:tc:postgresql:17-bookworm:///range-expiry";
         try (var keeper = DriverManager.getConnection(url)) {
             schema(keeper);
-            var booking = new Booking(url);
+            var booking = new Booking(url, c -> expiry);
+            var before = new Booking(url, c -> expiry.minusSeconds(1));
+            var later = new Booking(url, c -> expiry.plusHours(1));
             assertTrue(booking.hold("A","room1",start,end,expiry));
-            assertFalse(booking.confirm("A",expiry));
-            assertFalse(booking.expire("A",expiry.minusSeconds(1)));
+            assertFalse(booking.confirm("A"));
+            assertFalse(before.expire("A"));
             assertFalse(booking.hold("B","room1",start,end,expiry.plusHours(1)));
-            assertTrue(booking.expire("A",expiry));
-            assertFalse(booking.expire("A",expiry));
+            assertTrue(booking.expire("A"));
+            assertFalse(booking.expire("A"));
             assertTrue(booking.hold("B","room1",start,end,expiry.plusHours(1)));
-            assertFalse(booking.confirm("A",expiry));
-            assertTrue(booking.confirm("B",expiry));
-            assertFalse(booking.expire("B",expiry.plusHours(1)));
+            assertFalse(booking.confirm("A"));
+            assertTrue(booking.confirm("B"));
+            assertFalse(later.expire("B"));
             assertFalse(booking.hold("C","room1",start,end,expiry.plusHours(2)));
         }
     }

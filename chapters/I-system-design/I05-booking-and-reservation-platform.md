@@ -57,7 +57,7 @@ Once the hold exists, create a payment intent with a stable hold generation and 
 
 A naive overlap query followed by insert allows two transactions to see no row, then both write. An exclusion constraint prevents the impossible committed state when every active claim uses the same database rule. PostgreSQL can reject an conflicting insert with SQLSTATE 23P01. For discrete slots a unique key on asset and slot plus transactional multi-slot claim is another approach. Row locking the asset serializes decisions even when there are no existing bookings. Locking only currently matched intervals does not necessarily lock the empty gap.
 
-Confirmation and expiry are conditional transitions. Compare authoritative time at the intended decision point and ensure holding a database lock does not make a stale application timestamp look eligible. PostgreSQL transaction-start time is useful for some consistent computations and unsafe if your contract requires a later actual decision time. Design the precise cutoff under contention, using a short lock-then-check transaction and an appropriate database time function if required. The test supplies a deterministic time for logic and does not model this production deadline protocol.
+Confirmation and expiry are conditional transitions. Compare authoritative time at the intended decision point and ensure holding a database lock does not make a stale application timestamp look eligible. PostgreSQL transaction-start time is useful for some consistent computations and unsafe if your contract requires a later actual decision time. Design the precise cutoff under contention, using a short lock-then-check transaction and an appropriate database time function if required. The lab holds SELECT FOR UPDATE through the conditional update and commit. A separate statement samples [clock_timestamp()](https://www.postgresql.org/docs/17/functions-datetime.html) after the lock returns. That sample defines eligibility even if commit finishes later. A timestamp bound before waiting could admit an expired hold. A single UPDATE can also evaluate its predicate before blocking. Keep the clock under service control and reconcile by hold ID after a lost commit reply.
 
 A sweeper claims overdue holds in bounded batches and changes state only while held. Index eligible state and expiry. After a worker outage recover old holds quickly but cap write load. Keep terminal evidence and generations so late callbacks cannot advance a new attempt. A read model cannot delete holds just because its clock says they expired.
 
@@ -77,7 +77,7 @@ asset room1, existing [12:00,14:00) -> [14:00,15:00) fits
 asset room2, existing room1 booking -> same time fits
 ```
 
-PostgreSQL btree_gist supplies GiST operator classes for equality on supported scalar types such as text. A partial exclusion constraint combines equality on room with overlap on tstzrange for held or confirmed rows. Existing overdue holds remain blocking until their conditional expiry mutation commits. The lab restricts explicit bounded nonempty intervals and uses application-supplied timestamps for deterministic tests. Production also validates max interval, allowed booking horizon, canonical timezone and identity, then obtains authoritative decision times.
+PostgreSQL btree_gist supplies GiST operator classes for equality on supported scalar types such as text. A partial exclusion constraint combines equality on room with overlap on tstzrange for held or confirmed rows. Existing overdue holds remain blocking until their conditional expiry mutation commits. The lab restricts explicit bounded nonempty intervals and injects a fixed clock only for exact boundary tests. Production also validates maximum interval, allowed booking horizon, canonical timezone and identity and assigns the deadline itself.
 
 ### Run the race and expiry tests
 
@@ -87,7 +87,7 @@ Use Maven on Java 25 with local Testcontainers. The test creates the extension a
 mvn -f examples/I05-booking-and-reservation-platform/pom.xml clean verify
 ```
 
-Expect two tests. One races competing inserts on separate JDBC connections and also checks adjacency, unrelated rooms and empty-range rejection. The other exercises exact expiry, refusal before durable expiry, reclaim and confirmed-state protection. The lab models no payment dispatch and assumes unique input IDs rather than implementing a full request-deduplication API.
+Expect three tests. One races competing inserts on separate JDBC connections and also checks adjacency, unrelated rooms and empty-range rejection. The second covers exact expiry, refusal before durable expiry, reclaim and confirmed-state protection. The third observes a blocked confirmation before expiry, releases the lock after the cutoff and requires false. Only the replacement can then confirm after reclaim. The lab models no payment dispatch and assumes unique input IDs rather than implementing a full request-deduplication API.
 
 #### [pom.xml](../../examples/I05-booking-and-reservation-platform/pom.xml)
 
@@ -148,7 +148,25 @@ import java.time.OffsetDateTime;
 
 final class Booking {
     private final String url;
-    Booking(String url) { this.url = url; }
+    interface DecisionClock {
+        OffsetDateTime now(Connection c) throws SQLException;
+    }
+
+    private final DecisionClock clock;
+
+    Booking(String url) {
+        this(url, c -> {
+            try (var s = c.createStatement(); var rows = s.executeQuery("select clock_timestamp()")) {
+                rows.next();
+                return rows.getObject(1, OffsetDateTime.class);
+            }
+        });
+    }
+
+    Booking(String url, DecisionClock clock) {
+        this.url = url;
+        this.clock = clock;
+    }
 
     boolean hold(String id, String room, OffsetDateTime from, OffsetDateTime until,
                  OffsetDateTime expires) throws SQLException {
@@ -169,19 +187,40 @@ final class Booking {
         }
     }
 
-    boolean confirm(String id, OffsetDateTime time) throws SQLException {
-        return change(id, time, "update booking set state='confirmed' where id=? and state='held' and expires>?");
+    boolean confirm(String id) throws SQLException {
+        return change(id, "update booking set state='confirmed' where id=? and state='held' and expires>?");
     }
 
-    boolean expire(String id, OffsetDateTime time) throws SQLException {
-        return change(id, time, "update booking set state='expired' where id=? and state='held' and expires<=?");
+    boolean expire(String id) throws SQLException {
+        return change(id, "update booking set state='expired' where id=? and state='held' and expires<=?");
     }
 
-    private boolean change(String id, OffsetDateTime time, String sql) throws SQLException {
-        try (var c = DriverManager.getConnection(url); var update = c.prepareStatement(sql)) {
-            update.setString(1, id);
-            update.setObject(2, time);
-            return update.executeUpdate() == 1;
+    private boolean change(String id, String sql) throws SQLException {
+        try (var c = DriverManager.getConnection(url)) {
+            c.setAutoCommit(false);
+            try (var lock = c.prepareStatement("select id from booking where id=? for update");
+                 var update = c.prepareStatement(sql)) {
+                lock.setQueryTimeout(10);
+                lock.setString(1, id);
+                try (var rows = lock.executeQuery()) {
+                    if (!rows.next()) {
+                        c.rollback();
+                        return false;
+                    }
+                }
+                update.setString(1, id);
+                update.setObject(2, clock.now(c));
+                boolean changed = update.executeUpdate() == 1;
+                c.commit();
+                return changed;
+            } catch (SQLException | RuntimeException failure) {
+                try {
+                    c.rollback();
+                } catch (SQLException rollback) {
+                    failure.addSuppressed(rollback);
+                }
+                throw failure;
+            }
         }
     }
 }
@@ -251,7 +290,7 @@ The fixture uses two threads and independent database connections. One overlappi
 
 A hold expires at T. At T minus one second, it is eligible to confirm if payment evidence and authority are ready. At T exactly it cannot confirm under the exclusive cutoff. An expiry at T changes held to expired, and the next valid attempt can take the slot. A repeated expiry updates no row. If confirm succeeds before the boundary, later expiry cannot free the confirmed booking.
 
-The fixture supplies fixed times and verifies these conditions in separate transactions. To test production timing, hold a row lock until after T and confirm that an expired contender does not use its earlier arrival timestamp as decision time. Include a late provider success and verify a separate corrective operation.
+The fixed clock exercises equality. The contention test checks pg_locks and pg_blocking_pids on a disposable database, then waits for its clock to reach T. Retrying the original callback after reclaim still fails. A successful late charge needs a separate corrective operation, outside this lab.
 
 ### 3. Size launch admission and cache hits
 
@@ -310,21 +349,70 @@ class BookingTest {
         }
     }
 
+    @Test void lockWaitCrossesExpiry() throws Exception {
+        String url = "jdbc:tc:postgresql:17-bookworm:///range-wait";
+        try (var holder = DriverManager.getConnection(url);
+             var s = holder.createStatement()) {
+            schema(holder);
+            var booking = new Booking(url);
+            OffsetDateTime arrival;
+            try (var rows = s.executeQuery("select clock_timestamp()")) {
+                assertTrue(rows.next());
+                arrival = rows.getObject(1, OffsetDateTime.class);
+            }
+            var deadline = arrival.plusSeconds(3);
+            assertTrue(booking.hold("A","room1",start,end,deadline));
+            holder.setAutoCommit(false);
+            s.execute("select id from booking where id='A' for update");
+            try (var pool = Executors.newSingleThreadExecutor()) {
+                var pending = pool.submit(() -> booking.confirm("A"));
+                try {
+                    boolean blocked = false;
+                    long limit = System.nanoTime() + TimeUnit.SECONDS.toNanos(8);
+                    while (true) {
+                        assertTrue(System.nanoTime() < limit, "deadline observation timed out");
+                        try (var rows = s.executeQuery("""
+                            select clock_timestamp() >= expires, exists (
+                              select from pg_locks a
+                              where not a.granted and pg_backend_pid() = any(pg_blocking_pids(a.pid))
+                            ) from booking where id='A'
+                            """)) {
+                            assertTrue(rows.next());
+                            if (rows.getBoolean(1)) break;
+                            blocked |= rows.getBoolean(2);
+                        }
+                        Thread.sleep(25);
+                    }
+                    assertTrue(blocked, "confirmation must wait before expiry");
+                } finally {
+                    holder.rollback();
+                }
+                assertFalse(pending.get(5, TimeUnit.SECONDS));
+            }
+            assertTrue(booking.expire("A"));
+            assertTrue(booking.hold("B","room1",start,end,deadline.plusHours(1)));
+            assertFalse(booking.confirm("A"));
+            assertTrue(booking.confirm("B"));
+        }
+    }
+
     @Test void exactExpiryAndConfirmedHoldRules() throws Exception {
         String url = "jdbc:tc:postgresql:17-bookworm:///range-expiry";
         try (var keeper = DriverManager.getConnection(url)) {
             schema(keeper);
-            var booking = new Booking(url);
+            var booking = new Booking(url, c -> expiry);
+            var before = new Booking(url, c -> expiry.minusSeconds(1));
+            var later = new Booking(url, c -> expiry.plusHours(1));
             assertTrue(booking.hold("A","room1",start,end,expiry));
-            assertFalse(booking.confirm("A",expiry));
-            assertFalse(booking.expire("A",expiry.minusSeconds(1)));
+            assertFalse(booking.confirm("A"));
+            assertFalse(before.expire("A"));
             assertFalse(booking.hold("B","room1",start,end,expiry.plusHours(1)));
-            assertTrue(booking.expire("A",expiry));
-            assertFalse(booking.expire("A",expiry));
+            assertTrue(booking.expire("A"));
+            assertFalse(booking.expire("A"));
             assertTrue(booking.hold("B","room1",start,end,expiry.plusHours(1)));
-            assertFalse(booking.confirm("A",expiry));
-            assertTrue(booking.confirm("B",expiry));
-            assertFalse(booking.expire("B",expiry.plusHours(1)));
+            assertFalse(booking.confirm("A"));
+            assertTrue(booking.confirm("B"));
+            assertFalse(later.expire("B"));
             assertFalse(booking.hold("C","room1",start,end,expiry.plusHours(2)));
         }
     }
@@ -357,4 +445,6 @@ class BookingTest {
 
 **I05 generated.** Next is [I06 — Modernization and technical leadership](I06-modernization-and-technical-leadership.md) (P1).
 
-**Verification.** Java 25 Maven clean verify passed two disposable PostgreSQL 17 tests with zero failures, errors or skips. The suite exercised overlapping concurrent inserts, adjacency, empty range, exact expiry, reclaim and confirmed-state protection. Cache, payment and database-clock contention policy are design material.
+**Original verification.** Java 25 Maven clean verify passed two disposable PostgreSQL 17 tests with zero failures, errors or skips. The suite exercised overlapping concurrent inserts, adjacency, empty range, exact expiry, reclaim and confirmed-state protection. The original run used caller time.
+
+**Remediation verification.** Java 25 clean verify passed all three PostgreSQL 17 tests with zero skips, including the lock wait. Payment and cache behavior remain design material.

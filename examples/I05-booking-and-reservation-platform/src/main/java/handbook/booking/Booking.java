@@ -5,7 +5,25 @@ import java.time.OffsetDateTime;
 
 final class Booking {
     private final String url;
-    Booking(String url) { this.url = url; }
+    interface DecisionClock {
+        OffsetDateTime now(Connection c) throws SQLException;
+    }
+
+    private final DecisionClock clock;
+
+    Booking(String url) {
+        this(url, c -> {
+            try (var s = c.createStatement(); var rows = s.executeQuery("select clock_timestamp()")) {
+                rows.next();
+                return rows.getObject(1, OffsetDateTime.class);
+            }
+        });
+    }
+
+    Booking(String url, DecisionClock clock) {
+        this.url = url;
+        this.clock = clock;
+    }
 
     boolean hold(String id, String room, OffsetDateTime from, OffsetDateTime until,
                  OffsetDateTime expires) throws SQLException {
@@ -26,19 +44,40 @@ final class Booking {
         }
     }
 
-    boolean confirm(String id, OffsetDateTime time) throws SQLException {
-        return change(id, time, "update booking set state='confirmed' where id=? and state='held' and expires>?");
+    boolean confirm(String id) throws SQLException {
+        return change(id, "update booking set state='confirmed' where id=? and state='held' and expires>?");
     }
 
-    boolean expire(String id, OffsetDateTime time) throws SQLException {
-        return change(id, time, "update booking set state='expired' where id=? and state='held' and expires<=?");
+    boolean expire(String id) throws SQLException {
+        return change(id, "update booking set state='expired' where id=? and state='held' and expires<=?");
     }
 
-    private boolean change(String id, OffsetDateTime time, String sql) throws SQLException {
-        try (var c = DriverManager.getConnection(url); var update = c.prepareStatement(sql)) {
-            update.setString(1, id);
-            update.setObject(2, time);
-            return update.executeUpdate() == 1;
+    private boolean change(String id, String sql) throws SQLException {
+        try (var c = DriverManager.getConnection(url)) {
+            c.setAutoCommit(false);
+            try (var lock = c.prepareStatement("select id from booking where id=? for update");
+                 var update = c.prepareStatement(sql)) {
+                lock.setQueryTimeout(10);
+                lock.setString(1, id);
+                try (var rows = lock.executeQuery()) {
+                    if (!rows.next()) {
+                        c.rollback();
+                        return false;
+                    }
+                }
+                update.setString(1, id);
+                update.setObject(2, clock.now(c));
+                boolean changed = update.executeUpdate() == 1;
+                c.commit();
+                return changed;
+            } catch (SQLException | RuntimeException failure) {
+                try {
+                    c.rollback();
+                } catch (SQLException rollback) {
+                    failure.addSuppressed(rollback);
+                }
+                throw failure;
+            }
         }
     }
 }

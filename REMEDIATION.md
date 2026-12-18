@@ -15,3 +15,7 @@ All seven remaining [scenarios](AUDIT_BACKLOG.md) are DEFERRED ENHANCEMENT. G07 
 ### H04 · High priority · FIXED AND VALIDATED
 
 `Fix H04 release arithmetic` updates ReleaseGate.java and the chapter proof and listing. The audit GateProbe printed PROMOTE then ROLLBACK and the new main assertion failed. Scaling the signed difference by 10,000 overflowed. Reducing the ratio to 1/2,000 keeps both operands in range under the existing guards. Strict javac and java -ea passed both billion-request directions and five-point equality. Stopping exposure still grants no authority to deploy an incompatible binary.
+
+### I05 · Time-of-decision limitation · FIXED AND VALIDATED
+
+`Fix I05 eligibility after lock waits` updates Booking.java, BookingTest.java and both chapter listings. A caller timestamp remained eligible across a row lock. After a cleanup-service startup timeout and an inconclusive activity snapshot, lockWaitCrossesExpiry used live ungranted locks and observed true instead of false. Confirmation and expiry now sample database time under the row lock in one transaction. Only boundary tests inject fixed clocks. Java 25 clean verify passed 3/3 on disposable PostgreSQL 17 including refusal after waiting, expiry, reclaim, stale retry and replacement confirmation. The cutoff is decision time. Provider compensation and uncertain commit reconciliation remain external.
